@@ -186,7 +186,7 @@ void main() {
   );
 
   test(
-    'version 1 duplicate snapshots merge and become unique in version 3',
+    'version 1 duplicate snapshots merge and become unique in version 2',
     () async {
       final path = '${directory.path}/ctrl.db';
       await createPublishedDatabase(path);
@@ -202,7 +202,7 @@ void main() {
       await legacy.close();
       await initialize();
       final merged = await progress().getOne(LevelProgressByLevelId(1));
-      expect(await (await openTestDatabase()).getVersion(), 3);
+      expect(await (await openTestDatabase()).getVersion(), 2);
       expect(merged.id, 42);
       expect(merged.createdAt, DateTime(2026, 11, 20));
       expect(merged.attempts, 9);
@@ -220,38 +220,6 @@ void main() {
     },
   );
 
-  test('already installed version 2 receives the unique index', () async {
-    await initialize();
-    await service!.dispose();
-    service = null;
-    final legacy = await openDatabase('${directory.path}/ctrl.db');
-    await legacy.execute('DROP TABLE level_progresses');
-    await legacy.execute('''CREATE TABLE level_progresses (
-      id INTEGER PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      attempts INTEGER NOT NULL DEFAULT 0, time_ms INTEGER,
-      is_completed INTEGER NOT NULL DEFAULT 0, level_id INTEGER NOT NULL,
-      FOREIGN KEY(level_id) REFERENCES levels(id) ON DELETE CASCADE)''');
-    for (var id = 1; id <= 2; id++) {
-      await legacy.insert('level_progresses', {
-        'id': id,
-        'level_id': 1,
-        'attempts': id,
-      });
-    }
-    await legacy.setVersion(2);
-    await legacy.close();
-    await initialize();
-    expect(await (await openTestDatabase()).getVersion(), 3);
-    expect(await service!.query('level_progresses'), hasLength(1));
-    await expectLater(
-      service!.insert('level_progresses', {'level_id': 1}),
-      throwsException,
-    );
-    await service!.dispose();
-    await initialize();
-    expect((await progress().getOne(LevelProgressByLevelId(1))).attempts, 2);
-  });
-
   test('reset restores defaults and a fresh playable database', () async {
     await initialize();
     final created = await progress().create(
@@ -267,7 +235,7 @@ void main() {
     addTearDown(notifier.dispose);
     await notifier.setLanguage(AppLanguage.es);
     await notifier.setAllowSounds(false);
-    await DatabaseService.resetLocalData();
+    await DatabaseService.instance.reset();
     await notifier.reset();
     expect((await prefs.get()).language, AppLanguage.en);
     expect((await prefs.get()).allowSounds, isTrue);
@@ -298,30 +266,13 @@ void main() {
         '''CREATE TRIGGER stop_reset BEFORE DELETE ON levels
       BEGIN SELECT RAISE(ABORT, 'simulated reset failure'); END''',
       );
-      await expectLater(DatabaseService.resetLocalData(), throwsException);
+      await expectLater(DatabaseService.instance.reset(), throwsException);
       expect(service!.isInitialized, isTrue);
       expect((await progress().getOne(LevelProgressByLevelId(1))).attempts, 3);
       expect((await service!.query('players')).single['name'], 'Player');
       await (await openTestDatabase()).execute('DROP TRIGGER stop_reset');
-      await DatabaseService.resetLocalData();
+      await DatabaseService.instance.reset();
       expect(await service!.query('level_progresses'), isEmpty);
-    },
-  );
-
-  test(
-    'explicit reset recovers when a corrupt database cannot initialize',
-    () async {
-      await File('${directory.path}/ctrl.db')
-          .writeAsString('corrupt SQLite data');
-      await expectLater(DatabaseService.initialize(), throwsException);
-      await DatabaseService.resetLocalData();
-      service = DatabaseService.instance;
-      expect(await (await openTestDatabase()).getVersion(), 3);
-      expect(await LocalLevelDataSourceImpl(service!).countAll(), 125);
-      expect(
-        await (await openTestDatabase()).rawQuery('PRAGMA foreign_key_check'),
-        isEmpty,
-      );
     },
   );
 }

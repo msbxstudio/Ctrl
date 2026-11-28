@@ -294,12 +294,12 @@ void main() {
   });
 
   test(
-    'migrates published version 1 to version 3 without data loss',
+    'migrates published version 1 to version 2 without data loss',
     () async {
       await createPublishedDatabase(path.join(directory.path, 'ctrl.db'));
       await initialize();
       final db = await openTestDatabase();
-      expect(await db.getVersion(), 3);
+      expect(await db.getVersion(), 2);
       final levelColumns = await db.rawQuery('PRAGMA table_info(levels)');
       expect(
         levelColumns.map((column) => column['name']),
@@ -344,15 +344,15 @@ void main() {
       await service!.dispose();
       await initialize();
       expect((await repository().getOne(LevelProgressByLevelId(1))).id, 42);
-      expect(await (await openTestDatabase()).getVersion(), 3);
+      expect(await (await openTestDatabase()).getVersion(), 2);
     },
   );
 
   test(
-    'creates and reopens version 3 without applying the migration',
+    'creates and reopens version 2 without applying the migration',
     () async {
       await initialize();
-      expect(await (await openTestDatabase()).getVersion(), 3);
+      expect(await (await openTestDatabase()).getVersion(), 2);
       final created = await repository().create(
         levelId: 1,
         attempts: 2,
@@ -362,7 +362,7 @@ void main() {
       await service!.dispose();
       await initialize();
 
-      expect(await (await openTestDatabase()).getVersion(), 3);
+      expect(await (await openTestDatabase()).getVersion(), 2);
       final persisted = await repository().getOne(LevelProgressByLevelId(1));
       expect(persisted.id, created.id);
       expect(persisted.attempts, 2);

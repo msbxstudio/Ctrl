@@ -21,7 +21,7 @@ Future<bool> resetApp(BuildContext context) async {
   final failure = 'errors.reset'.tr();
 
   try {
-    await DatabaseService.resetLocalData();
+    await DatabaseService.instance.reset();
     await preferences.reset();
 
     container.invalidate(playerRepositoryProvider);

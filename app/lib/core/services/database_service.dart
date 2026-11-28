@@ -346,17 +346,6 @@ final class DatabaseService implements Disposable {
   ///
   /// Must not run concurrently with other database operations,
   /// initialization, disposal, or another reset.
-  static Future<void> resetLocalData() async {
-    final current = _instance;
-    if (current != null && current.isInitialized) {
-      await current.reset();
-    } else {
-      await current?.dispose();
-      await deleteDatabase(await _getDatabasePath());
-      await initialize();
-    }
-  }
-
   Future<void> reset() async {
     if (!isInitialized) {
       throw StateError('Database service is not initialized.');
@@ -380,7 +369,7 @@ final class DatabaseService implements Disposable {
 /// while preserving existing data.
 final class _DatabaseConfiguration {
   /// Current database schema version.
-  static const int version = 3;
+  static const int version = 2;
 
   /// Creates the current database schema for new installations.
   ///
@@ -436,7 +425,8 @@ final class _DatabaseConfiguration {
   /// Receives the previous [oldVersion] and target [newVersion].
   ///
   /// Version 2 upgrades the published version 1: pluralizes table names,
-  /// adds level ordering, and removes the obsolete player level.
+  /// adds level ordering, removes the obsolete player level, and ensures
+  /// one progress record per level while preserving existing progress.
   /// sqflite runs this callback inside a transaction.
   static Future<void> onUpgrade(
     Database db,
@@ -486,9 +476,6 @@ final class _DatabaseConfiguration {
       await db.execute('''
         ALTER TABLE players_new RENAME TO players;
       ''');
-    }
-
-    if (oldVersion < 3 && newVersion >= 3) {
       // Keep the original ID, earliest creation, highest attempt count and best
       // completed time. Duplicate rows can be snapshots of the same session,
       // so summing attempts would double-count those snapshots.

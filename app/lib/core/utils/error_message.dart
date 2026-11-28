@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+
 import 'package:msbx/exceptions.dart';
 
 /// Resolves a known error key or an operation-specific fallback for display.
