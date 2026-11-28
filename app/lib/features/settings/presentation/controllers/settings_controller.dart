@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,38 +49,59 @@ final class SettingsController extends AutoDisposeAsyncNotifier<SettingsState>
   ];
 
   @override
-  Future<SettingsState> build() async {
+  FutureOr<SettingsState> build() async {
+    var active = true;
+    ref.onDispose(() => active = false);
+
     final preferences = ref.watch(preferencesNotifierProvider);
     final player = await ref.read(playerRepositoryProvider).get();
 
-    final prices = <String, String>{};
-
-    try {
-      final products = await PurchaseService.instance.getProducts(
-        _donationOptions.map((option) => option.code).toSet(),
-      );
-      prices.addEntries(
-        products.map((product) => MapEntry(product.id, product.price)),
-      );
-    } catch (_) {
-      // Optional donation prices must not block settings when the store is unavailable.
-    }
+    unawaited(_loadDonationPrices(() => active));
 
     return SettingsState(
       player: player,
       language: preferences.language,
       allowSoundEffects: preferences.allowSounds,
       legalOptions: _legalOptions,
-      donationOptions: [
-        for (final option in _donationOptions)
-          (
-            key: option.key,
-            picture: option.picture,
-            code: option.code,
-            price: prices[option.code],
-          ),
-      ],
+      donationOptions: _donationOptions,
     );
+  }
+
+  Future<void> _loadDonationPrices(bool Function() isActive) async {
+    try {
+      // Publish the local settings before querying the store, even if it replies immediately.
+      await future;
+      if (!isActive()) return;
+
+      final products = await PurchaseService.instance.getProducts(
+        _donationOptions.map((option) => option.code).toSet(),
+      );
+      if (!isActive()) return;
+
+      final prices = {
+        for (final product in products) product.id: product.price,
+      };
+      final current = state.requireValue;
+      state = AsyncData(
+        SettingsState(
+          player: current.player,
+          language: current.language,
+          allowSoundEffects: current.allowSoundEffects,
+          legalOptions: current.legalOptions,
+          donationOptions: [
+            for (final option in current.donationOptions)
+              (
+                key: option.key,
+                picture: option.picture,
+                code: option.code,
+                price: prices[option.code],
+              ),
+          ],
+        ),
+      );
+    } catch (_) {
+      // Keep the nullable price fallback when the store is unavailable.
+    }
   }
 
   @override

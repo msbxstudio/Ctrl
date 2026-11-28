@@ -25,6 +25,8 @@ class FakeStore extends InAppPurchasePlatform {
   bool startSucceeds = true;
   bool failQuery = false;
   Set<String>? requestedIds;
+  Future<ProductDetailsResponse>? queryResponse;
+  final queryStarted = Completer<void>();
   final product = ProductDetails(
     id: 'ctrl_coffee_donation',
     title: 'Coffee',
@@ -42,6 +44,8 @@ class FakeStore extends InAppPurchasePlatform {
     Set<String> identifiers,
   ) async {
     requestedIds = identifiers;
+    if (!queryStarted.isCompleted) queryStarted.complete();
+    if (queryResponse != null) return queryResponse!;
     if (failQuery) throw StateError('store unavailable');
     return ProductDetailsResponse(productDetails: [product], notFoundIDs: []);
   }
@@ -164,9 +168,29 @@ void main() {
     return container;
   }
 
+  Future<SettingsState> waitForPrices(ProviderContainer container) async {
+    final result = Completer<SettingsState>();
+    final subscription = container.listen(settingsControllerProvider, (
+      _,
+      next,
+    ) {
+      final settings = next.valueOrNull;
+      if (settings != null &&
+          settings.donationOptions.first.price != null &&
+          !result.isCompleted) {
+        result.complete(settings);
+      }
+    }, fireImmediately: true);
+    try {
+      return await result.future.timeout(const Duration(seconds: 2));
+    } finally {
+      subscription.close();
+    }
+  }
+
   test('settings controller supplies legal links and nullable, localized donation prices', () async {
     final container = await settingsContainer();
-    final settings = await container.read(settingsControllerProvider.future);
+    final settings = await waitForPrices(container);
     expect(settings.legalOptions.map((option) => option.source), [
       'https://ctrl.msbx.dev/privacy',
       'https://ctrl.msbx.dev/terms',
@@ -205,12 +229,79 @@ void main() {
       store.failQuery = false;
       await container.read(settingsControllerProvider.notifier).refresh();
       expect(
-        (await container.read(settingsControllerProvider.future))
-            .donationOptions
-            .first
-            .price,
+        (await waitForPrices(container)).donationOptions.first.price,
         '€1,19',
       );
     },
   );
+
+  test('settings become available before a delayed store response', () async {
+    final delayed = Completer<ProductDetailsResponse>();
+    store.queryResponse = delayed.future;
+    final container = await settingsContainer();
+    final initial = await container
+        .read(settingsControllerProvider.future)
+        .timeout(const Duration(seconds: 2));
+    await store.queryStarted.future;
+    expect(delayed.isCompleted, isFalse);
+    expect(initial.player.name, 'Player');
+    expect(initial.language, AppLanguage.es);
+    expect(initial.allowSoundEffects, isFalse);
+    expect(initial.legalOptions, hasLength(2));
+    expect(
+      initial.donationOptions.map((option) => option.price),
+      everyElement(isNull),
+    );
+    expect(container.read(settingsControllerProvider).isLoading, isFalse);
+
+    final updated = waitForPrices(container);
+    delayed.complete(
+      ProductDetailsResponse(productDetails: [store.product], notFoundIDs: []),
+    );
+    expect((await updated).donationOptions.first.price, '€1,19');
+    expect(container.read(settingsControllerProvider).isLoading, isFalse);
+  });
+
+  test('an old store response cannot overwrite refreshed settings', () async {
+    final delayed = Completer<ProductDetailsResponse>();
+    store.queryResponse = delayed.future;
+    final container = await settingsContainer();
+    await container.read(settingsControllerProvider.future);
+    await store.queryStarted.future;
+
+    store.queryResponse = Future.value(
+      ProductDetailsResponse(
+        productDetails: [
+          ProductDetails(
+            id: store.product.id,
+            title: 'Coffee',
+            description: 'Support',
+            price: '€2,00',
+            rawPrice: 2,
+            currencyCode: 'EUR',
+          ),
+        ],
+        notFoundIDs: [],
+      ),
+    );
+    await container.read(settingsControllerProvider.notifier).refresh();
+    expect(
+      (await waitForPrices(container)).donationOptions.first.price,
+      '€2,00',
+    );
+
+    delayed.complete(
+      ProductDetailsResponse(productDetails: [store.product], notFoundIDs: []),
+    );
+    await Future<void>.delayed(Duration.zero);
+    expect(
+      container
+          .read(settingsControllerProvider)
+          .requireValue
+          .donationOptions
+          .first
+          .price,
+      '€2,00',
+    );
+  });
 }
