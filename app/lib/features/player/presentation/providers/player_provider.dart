@@ -3,7 +3,7 @@ import 'package:ctrl/core/types.dart';
 import 'package:ctrl/features/player.dart';
 
 final playerRepositoryProvider = RepositoryProvider<PlayerRepository>((_) {
-  final datasource = LocalPlayerDataSourceImpl(DatabaseService.instance);
-
-  return PlayerRepositoryImpl(datasource);
+  return PlayerRepositoryImpl(
+    LocalPlayerDataSourceImpl(DatabaseService.instance),
+  );
 });

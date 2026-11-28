@@ -132,19 +132,22 @@ final class _HomePageState extends ConsumerState<HomePage> {
                                     ).expand(),
 
                                     FilledButton.icon(
-                                      onPressed: () async {
-                                        await ref
-                                            .read(routerProvider)
-                                            .push(
-                                              LevelPage.routePath.replaceFirst(
-                                                ':id',
-                                                '${currentLevel.id}',
-                                              ),
-                                            )
-                                            .then((_) {
-                                              return controller.refresh();
-                                            });
-                                      },
+                                      onPressed: currentLevel == null
+                                          ? null
+                                          : () async {
+                                              await ref
+                                                  .read(routerProvider)
+                                                  .push(
+                                                    LevelPage.routePath
+                                                        .replaceFirst(
+                                                          ':id',
+                                                          '${currentLevel.id}',
+                                                        ),
+                                                  )
+                                                  .then((_) {
+                                                    return controller.refresh();
+                                                  });
+                                            },
 
                                       icon: const Icon(LucideIcons.play),
                                       label: Text('home.buttons.play'.tr()),
@@ -215,7 +218,10 @@ final class _HomePageState extends ConsumerState<HomePage> {
     );
   }
 
-  Widget _buildHero({required Level currentLevel, required int solvedPuzzles}) {
+  Widget _buildHero({
+    required Level? currentLevel,
+    required int solvedPuzzles,
+  }) {
     final theme = Theme.of(context);
 
     return card(
@@ -236,7 +242,9 @@ final class _HomePageState extends ConsumerState<HomePage> {
                 color: Theme.of(context).colorScheme.primary,
               ),
               Text(
-                (currentLevel.id == 1
+                (currentLevel == null
+                        ? 'home.status.completed'
+                        : currentLevel.sortOrder == 1
                         ? 'home.status.inactive'
                         : 'home.status.active')
                     .tr(),
@@ -248,7 +256,9 @@ final class _HomePageState extends ConsumerState<HomePage> {
           ).padded(const EdgeInsets.only(bottom: 12.0)),
 
           Text(
-            (currentLevel.id == 1
+            (currentLevel == null
+                    ? 'home.journey.completed'
+                    : currentLevel.sortOrder == 1
                     ? 'home.journey.start'
                     : 'home.journey.continue')
                 .tr(),
@@ -259,7 +269,11 @@ final class _HomePageState extends ConsumerState<HomePage> {
             ),
           ),
           Text(
-            'levels.label'.tr(namedArgs: {'id': '${currentLevel.id}'}),
+            currentLevel == null
+                ? 'home.completed'.tr()
+                : 'levels.label'.tr(
+                    namedArgs: {'id': '${currentLevel.sortOrder}'},
+                  ),
             textAlign: TextAlign.start,
             style: theme.textTheme.displaySmall?.copyWith(
               fontWeight: FontWeight.w900,

@@ -1,6 +1,8 @@
 import 'package:msbx/exceptions.dart';
 
 import 'package:ctrl/core/services.dart';
+import 'package:ctrl/core/helpers.dart';
+import 'package:ctrl/features/player.dart';
 import 'package:ctrl/features/level.dart';
 
 final class LocalLevelProgressDataSourceImpl
@@ -41,7 +43,7 @@ final class LocalLevelProgressDataSourceImpl
 
   @override
   Future<LevelProgressModel> create(LevelProgressModel model) {
-    return _database.service.transaction((txn) async {
+    return _database.transaction((txn) async {
       final existing = await txn.query(
         'level_progresses',
         where: 'level_id = ?',
@@ -74,6 +76,56 @@ final class LocalLevelProgressDataSourceImpl
     if (updated == 0) {
       throw const NotFoundException('errors.progress.missing');
     }
+  }
+
+  @override
+  Future<LevelProgressModel> recordAnswer(
+    int id, {
+    required bool correct,
+    required int elapsedTime,
+  }) {
+    return _database.transaction((txn) async {
+      final rows = await txn.query(
+        'level_progresses',
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      if (rows.isEmpty) {
+        throw const NotFoundException('errors.progress.missing');
+      }
+      final current = rows.single;
+      if (current['is_completed'] == 1) {
+        return LevelProgressModel.fromMap(current);
+      }
+      final changes = <String, Object?>{
+        'attempts': (current['attempts'] as int) + 1,
+        'is_completed': correct ? 1 : 0,
+        if (correct) 'time_ms': elapsedTime < 0 ? 0 : elapsedTime,
+      };
+      await txn.update(
+        'level_progresses',
+        changes,
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      if (correct) {
+        final players = await txn.query('players', where: 'id = 1');
+        if (players.isEmpty) {
+          throw const NotFoundException('errors.player.missing');
+        }
+        final player = PlayerModel.fromMap(players.single);
+        final now = DateTime.now().toIso8601String();
+        await txn.update('players', {
+          'streak_days': calculateStreak(
+            player.streakDays,
+            player.lastActiveAt,
+          ),
+          'last_active_at': now,
+          'updated_at': now,
+        }, where: 'id = 1');
+      }
+      return LevelProgressModel.fromMap({...current, ...changes});
+    });
   }
 
   @override

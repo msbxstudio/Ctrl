@@ -20,11 +20,13 @@ final class SharedPreferencesDataSourceImpl
     final allowSounds = _prefs.getBool('allow_sounds');
 
     return Future.value(
-      language == null || allowSounds == null
+      language == null && allowSounds == null
           ? null
           : PreferencesModel(
-              language: AppLanguage.fromDbValue(language),
-              allowSounds: allowSounds,
+              language: language == null
+                  ? AppLanguage.en
+                  : AppLanguage.fromDbValue(language),
+              allowSounds: allowSounds ?? true,
             ),
     );
   }
@@ -50,12 +52,15 @@ final class SharedPreferencesDataSourceImpl
 
   /// Removes locally stored preferences.
   @override
-  Future<void> delete() {
-    return Future.value();
+  Future<void> delete() async {
+    final language = await _prefs.remove('language');
+    final sounds = await _prefs.remove('allow_sounds');
+    if (!language || !sounds) {
+      throw const UnknownException('errors.settings.save');
+    }
   }
 
   @override
-  Future<void> reset() {
-    return Future.value();
-  }
+  Future<void> reset() =>
+      save(PreferencesModel.fromEntity(const Preferences.defaults()));
 }

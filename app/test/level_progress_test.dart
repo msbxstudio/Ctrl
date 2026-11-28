@@ -20,6 +20,8 @@ void main() {
 
   late Directory directory;
   DatabaseService? service;
+  Future<Database> openTestDatabase() =>
+      openDatabase('${directory.path}/ctrl.db');
 
   setUpAll(() {
     sqfliteFfiInit();
@@ -292,12 +294,12 @@ void main() {
   });
 
   test(
-    'migrates published version 1 to RC version 2 without data loss',
+    'migrates published version 1 to version 3 without data loss',
     () async {
       await createPublishedDatabase(path.join(directory.path, 'ctrl.db'));
       await initialize();
-      final db = service!.service;
-      expect(await db.getVersion(), 2);
+      final db = await openTestDatabase();
+      expect(await db.getVersion(), 3);
       final levelColumns = await db.rawQuery('PRAGMA table_info(levels)');
       expect(
         levelColumns.map((column) => column['name']),
@@ -342,15 +344,15 @@ void main() {
       await service!.dispose();
       await initialize();
       expect((await repository().getOne(LevelProgressByLevelId(1))).id, 42);
-      expect(await service!.service.getVersion(), 2);
+      expect(await (await openTestDatabase()).getVersion(), 3);
     },
   );
 
   test(
-    'creates and reopens RC version 2 without applying the migration',
+    'creates and reopens version 3 without applying the migration',
     () async {
       await initialize();
-      expect(await service!.service.getVersion(), 2);
+      expect(await (await openTestDatabase()).getVersion(), 3);
       final created = await repository().create(
         levelId: 1,
         attempts: 2,
@@ -360,13 +362,13 @@ void main() {
       await service!.dispose();
       await initialize();
 
-      expect(await service!.service.getVersion(), 2);
+      expect(await (await openTestDatabase()).getVersion(), 3);
       final persisted = await repository().getOne(LevelProgressByLevelId(1));
       expect(persisted.id, created.id);
       expect(persisted.attempts, 2);
       expect(persisted.ellapsedTime, 1500);
       expect(
-        await service!.service.rawQuery('PRAGMA foreign_key_check'),
+        await (await openTestDatabase()).rawQuery('PRAGMA foreign_key_check'),
         isEmpty,
       );
     },

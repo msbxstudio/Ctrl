@@ -82,12 +82,14 @@ final class LevelModel {
       'type': type.toDbValue(),
       'keyboard': keyboard.toDbValue(),
 
-      'question': jsonEncode((question as QuestionModel).toMap()),
+      'question': jsonEncode(QuestionModel.fromEntity(question).toMap()),
 
       'answer': answer,
       'sort_order': sortOrder,
 
-      'hint': hint != null ? jsonEncode((hint as HintModel).toMap()) : null,
+      'hint': hint != null
+          ? jsonEncode(HintModel.fromEntity(hint!).toMap())
+          : null,
       'options': jsonEncode(options),
     };
   }

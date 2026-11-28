@@ -41,4 +41,11 @@ abstract interface class LevelProgressRepository {
   /// Excludes incomplete levels and records without a time. Returns zero
   /// when no completed levels have a recorded time.
   Future<int> averageTime();
+
+  /// Records one answer and updates the player's streak in the same transaction.
+  Future<LevelProgress> recordAnswer(
+    int id, {
+    required bool correct,
+    required int elapsedTime,
+  });
 }

@@ -14,11 +14,13 @@
     "greeting": "Hello, {name}!",
     "status": {
       "active": "SESSION ACTIVE",
-      "inactive": "NO SESSION ACTIVE"
+      "inactive": "NO SESSION ACTIVE",
+      "completed": "COMPLETE"
     },
     "journey": {
       "start": "START JOURNEY",
-      "continue": "CONTINUE JOURNEY"
+      "continue": "CONTINUE JOURNEY",
+      "completed": "JOURNEY COMPLETE"
     },
     "progress": {
       "title": "Progress",
@@ -31,7 +33,8 @@
       "avg_time": "AVG TIME",
       "streak": "STREAK",
       "days": "{count} DAYS"
-    }
+    },
+    "completed": "Well done!"
   },
   "player": {
     "change_name": {

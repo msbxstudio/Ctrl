@@ -94,7 +94,11 @@ final class _LevelsPageState extends ConsumerState<LevelsPage> {
                   itemCount: levels.length,
                   itemBuilder: (_, index) {
                     final enabled =
-                        currentLevel == null || index + 1 <= currentLevel.id;
+                        currentLevel == null ||
+                        index <=
+                            levels.indexWhere(
+                              (level) => level.id == currentLevel.id,
+                            );
 
                     return OutlinedButton(
                       onPressed: enabled
@@ -102,6 +106,7 @@ final class _LevelsPageState extends ConsumerState<LevelsPage> {
                               await ref
                                   .read(routerProvider)
                                   .push('/levels/${levels[index].id}');
+                              if (mounted) await controller.refresh();
                             }
                           : null,
 

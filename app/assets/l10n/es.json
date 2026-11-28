@@ -14,11 +14,13 @@
     "greeting": "¡Hola, {name}!",
     "status": {
       "active": "SESIÓN ACTIVA",
-      "inactive": "SIN SESIÓN ACTIVA"
+      "inactive": "SIN SESIÓN ACTIVA",
+      "completed": "COMPLETADO"
     },
     "journey": {
       "start": "INICIAR AVENTURA",
-      "continue": "CONTINUAR AVENTURA"
+      "continue": "CONTINUAR AVENTURA",
+      "completed": "AVENTURA COMPLETADA"
     },
     "progress": {
       "title": "Progreso",
@@ -31,7 +33,8 @@
       "avg_time": "TIEMPO PROM.",
       "streak": "RACHA",
       "days": "{count} DÍAS"
-    }
+    },
+    "completed": "¡Lo lograste!"
   },
   "player": {
     "change_name": {

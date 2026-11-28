@@ -85,6 +85,25 @@ final class LevelProgressRepositoryImpl implements LevelProgressRepository {
   }
 
   @override
+  Future<LevelProgress> recordAnswer(
+    int id, {
+    required bool correct,
+    required int elapsedTime,
+  }) async {
+    try {
+      return (await _local.recordAnswer(
+        id,
+        correct: correct,
+        elapsedTime: elapsedTime,
+      )).toEntity();
+    } on AppException {
+      rethrow;
+    } catch (_) {
+      throw const UnknownException('errors.progress.save');
+    }
+  }
+
+  @override
   Future<int> averageTime() async {
     try {
       return await _local.averageTime();

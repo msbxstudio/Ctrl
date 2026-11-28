@@ -6,6 +6,8 @@ final class SettingsState {
     required this.player,
     required this.language,
     required this.allowSoundEffects,
+    required this.legalOptions,
+    required this.donationOptions,
   });
 
   final Player player;
@@ -13,4 +15,8 @@ final class SettingsState {
   final AppLanguage language;
 
   final bool allowSoundEffects;
+
+  final List<LegalOption> legalOptions;
+
+  final List<DonationOption> donationOptions;
 }

@@ -10,7 +10,7 @@ import 'package:msbx/validation.dart';
 
 import 'package:ctrl/shared/widgets.dart';
 
-final _nameFieldValidator = Validator<String>()
+Validator<String> _nameFieldValidator() => Validator<String>()
   ..required('validation.required'.tr())
   ..minLength(
     3,
@@ -37,12 +37,19 @@ Future<String?> showChangeNameSheet(
 
   final controller = TextEditingController(text: initialValue);
 
+  final theme = Theme.of(context);
+
   return showModalSheet(
     context,
     draggable: false,
 
     constraints: const BoxConstraints(
       maxWidth: Breakpoints.small - 100.0,
+    ),
+
+    border: BoxBorder.all(
+      color: theme.colorScheme.outline.withValues(alpha: 0.15),
+      width: 1.0,
     ),
 
     borderRadius: responsive(
@@ -52,8 +59,6 @@ Future<String?> showChangeNameSheet(
     ),
 
     builder: (c) {
-      final theme = Theme.of(context);
-
       final navigator = Navigator.of(
         context,
         rootNavigator: true,
@@ -109,7 +114,7 @@ Future<String?> showChangeNameSheet(
                       controller: controller,
 
                       validator: (text) {
-                        return _nameFieldValidator.validate(text);
+                        return _nameFieldValidator().validate(text);
                       },
 
                       decoration: InputDecoration(

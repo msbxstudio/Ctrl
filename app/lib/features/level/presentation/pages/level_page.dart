@@ -46,6 +46,7 @@ final class LevelPage extends ConsumerStatefulWidget {
 final class _LevelPageState extends ConsumerState<LevelPage> {
   /// Controls the text representing the player's current answer.
   late final TextEditingController _answerFieldController;
+  bool _submitting = false;
 
   void _addItem(String item) {
     _answerFieldController.text += item;
@@ -102,7 +103,7 @@ final class _LevelPageState extends ConsumerState<LevelPage> {
       },
 
       data: (state) {
-        final LevelState(:level, :count) = state;
+        final LevelState(:level, :nextLevelId) = state;
 
         final padding = EdgeInsets.symmetric(
           horizontal: responsiveHorizontalPadding(context),
@@ -110,7 +111,9 @@ final class _LevelPageState extends ConsumerState<LevelPage> {
 
         return Scaffold(
           appBar: TopAppBar(
-            title: Text('levels.label'.tr(namedArgs: {'id': '${level.id}'})),
+            title: Text(
+              'levels.label'.tr(namedArgs: {'id': '${level.sortOrder}'}),
+            ),
 
             leading: Padding(
               padding: padding.copyWith(right: 0.0),
@@ -150,42 +153,49 @@ final class _LevelPageState extends ConsumerState<LevelPage> {
 
             child: AnswerInput(
               onSubmit: () async {
-                final match = await controller.checkAnswer(
-                  _answerFieldController.text,
-                );
-
-                if (!mounted) return;
-
-                // The mutation listener already displays persistence errors.
-                if (ref.read(checkAnswerMutationProvider).hasError) {
-                  return;
-                }
-
-                if (!match) {
-                  return showSnackbar(
-                    context,
-                    'levels.wrong_answer'.tr(),
+                if (_submitting) return;
+                _submitting = true;
+                try {
+                  final match = await controller.checkAnswer(
+                    _answerFieldController.text,
                   );
-                }
 
-                final allowSounds = ref
-                    .read(preferencesNotifierProvider)
-                    .allowSounds;
+                  if (!mounted) return;
 
-                await showLevelCompletedDialog(
-                  context,
-                  allowSounds: allowSounds,
-                  rootNavigator: false,
-                );
+                  // The mutation listener already displays persistence errors.
+                  if (ref.read(checkAnswerMutationProvider).hasError) {
+                    return;
+                  }
 
-                _answerFieldController.clear();
+                  if (!match) {
+                    return showSnackbar(
+                      context,
+                      'levels.wrong_answer'.tr(),
+                    );
+                  }
 
-                if (level.id < count) {
-                  await ref
-                      .read(routerProvider)
-                      .replace('/levels/${level.id + 1}');
-                } else {
-                  ref.read(routerProvider).pop(true);
+                  final allowSounds = ref
+                      .read(preferencesNotifierProvider)
+                      .allowSounds;
+
+                  await showLevelCompletedDialog(
+                    context,
+                    allowSounds: allowSounds,
+                    rootNavigator: false,
+                  );
+
+                  if (!mounted) return;
+                  _answerFieldController.clear();
+
+                  if (nextLevelId != null) {
+                    ref
+                        .read(routerProvider)
+                        .replace<void>('/levels/$nextLevelId');
+                  } else {
+                    ref.read(routerProvider).pop(true);
+                  }
+                } finally {
+                  _submitting = false;
                 }
               },
 

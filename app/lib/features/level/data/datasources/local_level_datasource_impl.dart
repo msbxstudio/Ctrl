@@ -8,7 +8,10 @@ final class LocalLevelDataSourceImpl implements LocalLevelDataSource {
 
   @override
   Future<List<LevelModel>> findAll() async {
-    final result = await _database.query('levels');
+    final result = await _database.query(
+      'levels',
+      orderBy: 'sort_order ASC, id ASC',
+    );
 
     return result.map(LevelModel.fromMap).toList();
   }
@@ -62,7 +65,7 @@ final class LocalLevelDataSourceImpl implements LocalLevelDataSource {
   Future<int> countCompleted() async {
     final result = await _database.query(
       'level_progresses',
-      columns: ['COUNT(*) AS total'],
+      columns: ['COUNT(DISTINCT level_id) AS total'],
       where: 'is_completed = ?',
       whereArgs: [1],
     );

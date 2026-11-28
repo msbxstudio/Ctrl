@@ -67,7 +67,7 @@ final class SplashPageError extends ConsumerWidget {
 
                 if (confirm != true) return;
 
-                await resetApp(context);
+                if (await resetApp(context)) await onRetry();
               },
 
               child: Text('settings.reset.app'.tr()),

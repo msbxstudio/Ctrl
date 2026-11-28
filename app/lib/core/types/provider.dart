@@ -23,6 +23,14 @@ typedef MutationProvider<T> = AutoDisposeStateProvider<MutationValue<T>>;
 /// Resource cleanup must be registered explicitly when required.
 typedef RepositoryProvider<T> = AutoDisposeProvider<T>;
 
+/// Defines a controller responsible for managing asynchronous feature state.
+///
+/// Implementations initialize and manage a state of type [S], exposing
+/// its asynchronous transitions through [AsyncValue].
+///
+/// The controller lifecycle is managed by its associated provider.
+typedef Controller<S> = AutoDisposeAsyncNotifier<S>;
+
 /// Exposes a controller responsible for managing asynchronous feature state.
 ///
 /// Encapsulates state initialization, transitions, and operations behind
@@ -30,8 +38,16 @@ typedef RepositoryProvider<T> = AutoDisposeProvider<T>;
 ///
 /// The controller and its state are automatically disposed when no
 /// longer observed.
-typedef ControllerProvider<C extends AutoDisposeAsyncNotifier<S>, S> =
+typedef ControllerProvider<C extends Controller<S>, S> =
     AutoDisposeAsyncNotifierProvider<C, S>;
+
+/// Defines a parameterized controller for managing asynchronous feature state.
+///
+/// Each distinct argument of type [A] identifies an independent
+/// controller instance responsible for managing a state of type [S].
+///
+/// The controller lifecycle is managed by its associated family provider.
+typedef FamilyController<S, A> = AutoDisposeFamilyAsyncNotifier<S, A>;
 
 /// Defines a parameterized provider for asynchronous feature controllers.
 ///
@@ -42,8 +58,5 @@ typedef ControllerProvider<C extends AutoDisposeAsyncNotifier<S>, S> =
 /// implementations to ensure stable provider identity.
 ///
 /// Each instance is automatically disposed when no longer observed.
-typedef ControllerFamilyProvider<
-  C extends AutoDisposeFamilyAsyncNotifier<S, A>,
-  S,
-  A
-> = AutoDisposeAsyncNotifierProviderFamily<C, S, A>;
+typedef FamilyControllerProvider<C extends FamilyController<S, A>, S, A> =
+    AutoDisposeAsyncNotifierProviderFamily<C, S, A>;

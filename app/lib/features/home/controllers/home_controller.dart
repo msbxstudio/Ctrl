@@ -30,7 +30,7 @@ final class MainController extends AutoDisposeAsyncNotifier<HomeState>
       ref.read(levelProgressRepositoryProvider).averageTime(),
     ], eagerError: true).then((r) {
       return (
-        r[0] as Level,
+        r[0] as Level?,
         r[1] as int,
         r[2] as int,
       );

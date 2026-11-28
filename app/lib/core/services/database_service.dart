@@ -56,7 +56,7 @@ final class DatabaseService implements Disposable {
   ///
   /// Throws a [StateError] if the service has not been initialized
   /// or has been disposed.
-  Database get service {
+  Database get _service {
     if (_disposed) {
       throw StateError('Database service has been disposed.');
     }
@@ -168,38 +168,43 @@ final class DatabaseService implements Disposable {
 
     final jsonData = jsonDecode(jsonString) as List<dynamic>;
 
-    await database.transaction((txn) async {
-      for (var index = 0; index < jsonData.length; index++) {
-        final data = jsonData[index] as Map<String, dynamic>;
-        final id = data['id'] as int;
+    await database.transaction((txn) => _seedRows(txn, jsonData));
+  }
 
-        final values = <String, Object?>{
-          'type': data['type'],
-          'keyboard': data['keyboard'],
-          'question': jsonEncode(data['question']),
-          'answer': data['answer'],
-          'hint': data['hint'] != null ? jsonEncode(data['hint']) : null,
-          'options': jsonEncode(data['options']),
-          'sort_order': index + 1,
-        };
+  static Future<void> _seedRows(
+    DatabaseExecutor txn,
+    List<dynamic> jsonData,
+  ) async {
+    for (var index = 0; index < jsonData.length; index++) {
+      final data = jsonData[index] as Map<String, dynamic>;
+      final id = data['id'] as int;
 
-        final updated = await txn.update(
-          'levels',
-          values,
-          where: 'id = ?',
-          whereArgs: [id],
-        );
+      final values = <String, Object?>{
+        'type': data['type'],
+        'keyboard': data['keyboard'],
+        'question': jsonEncode(data['question']),
+        'answer': data['answer'],
+        'hint': data['hint'] != null ? jsonEncode(data['hint']) : null,
+        'options': jsonEncode(data['options']),
+        'sort_order': index + 1,
+      };
 
-        if (updated == 0) {
-          await txn.insert('levels', {'id': id, ...values});
-        }
+      final updated = await txn.update(
+        'levels',
+        values,
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+
+      if (updated == 0) {
+        await txn.insert('levels', {'id': id, ...values});
       }
+    }
 
-      await txn.insert('players', {
-        'id': 1,
-        'name': 'Player',
-      }, conflictAlgorithm: ConflictAlgorithm.ignore);
-    });
+    await txn.insert('players', {
+      'id': 1,
+      'name': 'Player',
+    }, conflictAlgorithm: ConflictAlgorithm.ignore);
   }
 
   /// Disposes the service and releases its database connection.
@@ -235,6 +240,11 @@ final class DatabaseService implements Disposable {
     }
   }
 
+  /// Runs database operations atomically without exposing the database connection.
+  Future<T> transaction<T>(Future<T> Function(Transaction txn) action) {
+    return _service.transaction(action);
+  }
+
   /// Queries rows from the specified [table].
   ///
   /// Supports column selection, filtering, grouping, ordering,
@@ -256,7 +266,7 @@ final class DatabaseService implements Disposable {
     int? limit,
     int? offset,
   }) {
-    return service.query(
+    return _service.query(
       table,
       distinct: distinct,
       columns: columns,
@@ -283,7 +293,7 @@ final class DatabaseService implements Disposable {
     String? nullColumnHack,
     ConflictAlgorithm? conflictAlgorithm,
   }) {
-    return service.insert(
+    return _service.insert(
       table,
       values,
       nullColumnHack: nullColumnHack,
@@ -305,7 +315,7 @@ final class DatabaseService implements Disposable {
     List<Object?>? whereArgs,
     ConflictAlgorithm? conflictAlgorithm,
   }) {
-    return service.update(
+    return _service.update(
       table,
       values,
       where: where,
@@ -322,13 +332,13 @@ final class DatabaseService implements Disposable {
   /// Throws a [StateError] if the service is not initialized
   /// or has been disposed.
   Future<int> delete(String table, {String? where, List<Object?>? whereArgs}) {
-    return service.delete(table, where: where, whereArgs: whereArgs);
+    return _service.delete(table, where: where, whereArgs: whereArgs);
   }
 
   /// Resets the local database to its initial state.
   ///
-  /// Closes the current connection, deletes the database file,
-  /// and recreates the database with its default schema and seed data.
+  /// Removes gameplay data and restores the bundled catalog atomically.
+  /// A failed reset rolls back and leaves the existing database usable.
   ///
   /// Preserves the service instance and its lifecycle state.
   ///
@@ -336,32 +346,31 @@ final class DatabaseService implements Disposable {
   ///
   /// Must not run concurrently with other database operations,
   /// initialization, disposal, or another reset.
+  static Future<void> resetLocalData() async {
+    final current = _instance;
+    if (current != null && current.isInitialized) {
+      await current.reset();
+    } else {
+      await current?.dispose();
+      await deleteDatabase(await _getDatabasePath());
+      await initialize();
+    }
+  }
+
   Future<void> reset() async {
     if (!isInitialized) {
       throw StateError('Database service is not initialized.');
     }
 
-    final database = _database!;
-
-    _initialized = false;
-    _database = null;
-
-    await database.close();
-
-    final path = await _getDatabasePath();
-    await deleteDatabase(path);
-
-    final newDatabase = await _openDatabase();
-
-    try {
-      await _seedDatabase(newDatabase);
-
-      _database = newDatabase;
-      _initialized = true;
-    } catch (_) {
-      await newDatabase.close();
-      rethrow;
-    }
+    await _service.transaction((txn) async {
+      await txn.delete('level_progresses');
+      await txn.delete('players');
+      await txn.delete('levels');
+      final jsonData = jsonDecode(
+        await rootBundle.loadString('assets/data/levels.json'),
+      ) as List<dynamic>;
+      await _seedRows(txn, jsonData);
+    });
   }
 }
 
@@ -371,7 +380,7 @@ final class DatabaseService implements Disposable {
 /// while preserving existing data.
 final class _DatabaseConfiguration {
   /// Current database schema version.
-  static const int version = 2;
+  static const int version = 3;
 
   /// Creates the current database schema for new installations.
   ///
@@ -477,6 +486,43 @@ final class _DatabaseConfiguration {
       await db.execute('''
         ALTER TABLE players_new RENAME TO players;
       ''');
+    }
+
+    if (oldVersion < 3 && newVersion >= 3) {
+      // Keep the original ID, earliest creation, highest attempt count and best
+      // completed time. Duplicate rows can be snapshots of the same session,
+      // so summing attempts would double-count those snapshots.
+      final duplicates = await db.rawQuery('''
+        SELECT level_id, MIN(id) AS keep_id, MIN(created_at) AS created_at,
+          MAX(attempts) AS attempts, MAX(is_completed) AS is_completed,
+          CASE WHEN MAX(is_completed) = 1
+            THEN MIN(CASE WHEN is_completed = 1 THEN time_ms END)
+            ELSE MAX(time_ms) END AS time_ms
+        FROM level_progresses
+        GROUP BY level_id HAVING COUNT(*) > 1
+      ''');
+      for (final row in duplicates) {
+        await db.update(
+          'level_progresses',
+          {
+            'created_at': row['created_at'],
+            'attempts': row['attempts'],
+            'is_completed': row['is_completed'],
+            'time_ms': row['time_ms'],
+          },
+          where: 'id = ?',
+          whereArgs: [row['keep_id']],
+        );
+        await db.delete(
+          'level_progresses',
+          where: 'level_id = ? AND id != ?',
+          whereArgs: [row['level_id'], row['keep_id']],
+        );
+      }
+      await db.execute(
+        'CREATE UNIQUE INDEX IF NOT EXISTS level_progresses_level_id_unique '
+        'ON level_progresses(level_id)',
+      );
     }
   }
 }

@@ -13,11 +13,18 @@ Future<AppLanguage?> showPickLanguageSheet(
   BuildContext context, {
   required AppLanguage initialValue,
 }) {
+  final theme = Theme.of(context);
+
   return showModalSheet(
     context,
 
     constraints: const BoxConstraints(
       maxWidth: Breakpoints.small - 100.0,
+    ),
+
+    border: BoxBorder.all(
+      color: theme.colorScheme.outline.withValues(alpha: 0.15),
+      width: 1.0,
     ),
 
     borderRadius: responsive(
@@ -44,7 +51,7 @@ Future<AppLanguage?> showPickLanguageSheet(
             TopAppBar(
               title: Text(
                 'settings.language_picker.title'.tr(),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),

@@ -3,9 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' hide Refreshable;
 import 'package:msbx/contracts.dart';
 import 'package:msbx/exceptions.dart';
 
-import 'package:ctrl/core/helpers.dart';
+import 'package:ctrl/features/home.dart';
 import 'package:ctrl/features/level.dart';
-import 'package:ctrl/features/player.dart';
 
 /// Controller for [LevelPage] view.
 final class LevelController
@@ -14,9 +13,15 @@ final class LevelController
   // Riverpod preserves this notifier across rebuilds, including refresh().
   // Start timing after the first successful load and keep that session origin.
   DateTime? _startTime;
+  bool _submitting = false;
 
   @override
   Future<LevelState> build(int levelId) async {
+    final levels = await ref.read(levelRepositoryProvider).getAll();
+    final index = levels.indexWhere((level) => level.id == levelId);
+    if (index < 0) throw const NotFoundException('errors.levels.missing');
+    final level = levels[index];
+
     // Try to upsert level progress. If it doesn't exist, create it with default values.
     final progress = await ref
         .read(levelProgressRepositoryProvider)
@@ -31,26 +36,9 @@ final class LevelController
               .create(levelId: levelId, attempts: 0, ellapsedTime: 0);
         });
 
-    final (count, level) =
-        await Future.wait(
-          [
-            /// ...
-            ref.read(levelRepositoryProvider).getCount(),
-
-            /// ...
-            ref.read(levelRepositoryProvider).getOne(LevelById(levelId)),
-          ],
-
-          eagerError: true,
-        ).then((r) {
-          return (
-            r[0] as int,
-            r[1] as Level,
-          );
-        });
-
     return LevelState(
-      count: count,
+      count: levels.length,
+      nextLevelId: index + 1 < levels.length ? levels[index + 1].id : null,
       level: level,
       progress: progress,
 
@@ -66,72 +54,38 @@ final class LevelController
 
   /// Checks whether the provided answer matches the current level.
   Future<bool> checkAnswer(String answer) async {
+    if (_submitting) return false;
+    _submitting = true;
+    final keepAlive = ref.keepAlive();
     final mutation = ref.read(checkAnswerMutationProvider.notifier);
-
     mutation.state = const AsyncLoading();
-
-    final result = await AsyncValue.guard(() async {
-      final current = state.requireValue;
-
-      final LevelState(
-        :level,
-        progress: currentProgress,
-        :startTime,
-        :count,
-      ) = current;
-
-      final match = level.answer == answer;
-
-      if (!currentProgress.completed) {
-        final (player, updatedProgress) =
-            await Future.wait(
-              [
-                /// ...
-                ref.read(playerRepositoryProvider).get(),
-
-                /// ...
-                ref
-                    .read(levelProgressRepositoryProvider)
-                    .update(
-                      currentProgress.id,
-                      attempts: currentProgress.attempts + 1,
-                      ellapsedTime: match
-                          ? DateTime.now().difference(startTime).inMilliseconds
-                          : null,
-                      isCompleted: match,
-                    ),
-              ],
-
-              eagerError: true,
-            ).then((values) {
-              return (
-                values[0] as Player,
-                values[1] as LevelProgress,
+    try {
+      final result = await AsyncValue.guard(() async {
+        final current = state.requireValue;
+        final match = current.level.answer == answer;
+        if (!current.progress.completed) {
+          final updated = await ref
+              .read(levelProgressRepositoryProvider)
+              .recordAnswer(
+                current.progress.id,
+                correct: match,
+                elapsedTime: DateTime.now()
+                    .difference(current.startTime)
+                    .inMilliseconds,
               );
-            });
-
-        if (match) {
-          await ref
-              .read(playerRepositoryProvider)
-              .update(
-                lastActiveAt: DateTime.now(),
-                streakDays: calculateStreak(
-                  player.streakDays,
-                  player.lastActiveAt,
-                ),
-              );
+          state = AsyncData(current.copyWith(progress: updated));
+          if (match) {
+            ref.invalidate(homeControllerProvider);
+            ref.invalidate(levelsControllerProvider);
+          }
         }
-
-        state = AsyncData(
-          current.copyWith(progress: updatedProgress),
-        );
-      }
-
-      return match;
-    });
-
-    mutation.state = result;
-
-    return result.valueOrNull ?? false;
+        return match;
+      });
+      if (mutation.mounted) mutation.state = result;
+      return result.valueOrNull ?? false;
+    } finally {
+      _submitting = false;
+      keepAlive.close();
+    }
   }
 }

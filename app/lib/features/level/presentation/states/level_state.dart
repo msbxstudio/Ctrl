@@ -15,6 +15,7 @@ final class LevelState implements Copyable<LevelState> {
     required this.progress,
     required this.startTime,
     required this.count,
+    this.nextLevelId,
   });
 
   /// The level currently presented to the player.
@@ -31,6 +32,8 @@ final class LevelState implements Copyable<LevelState> {
   /// The total number of available levels.
   final int count;
 
+  final int? nextLevelId;
+
   /// Returns a copy of this state with the specified values replaced.
   ///
   /// Omitted or `null` arguments retain their existing values.
@@ -46,6 +49,7 @@ final class LevelState implements Copyable<LevelState> {
       progress: progress ?? this.progress,
       startTime: startTime ?? this.startTime,
       count: count ?? this.count,
+      nextLevelId: nextLevelId,
     );
   }
 }

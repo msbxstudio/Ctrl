@@ -9,7 +9,7 @@ final checkAnswerMutationProvider = MutationProvider<bool?>((_) {
   return AsyncValue.data(null);
 });
 
-final levelControllerProvider = ControllerFamilyProvider(() {
+final levelControllerProvider = FamilyControllerProvider(() {
   return LevelController();
 });
 

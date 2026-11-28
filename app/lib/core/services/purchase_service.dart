@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:in_app_purchase/in_app_purchase.dart';
+
 import 'package:msbx/contracts.dart';
 import 'package:msbx/utils.dart';
 
@@ -62,7 +63,7 @@ final class PurchaseService implements Disposable {
   ///
   /// Throws a [StateError] if the service has not been initialized
   /// or has been disposed.
-  InAppPurchase get service {
+  InAppPurchase get _service {
     if (_disposed) {
       throw StateError('Purchase service has been disposed.');
     }
@@ -174,7 +175,24 @@ final class PurchaseService implements Disposable {
   /// Throws a [StateError] if the service is not initialized
   /// or has been disposed.
   Future<void> restore() async {
-    await service.restorePurchases();
+    await _service.restorePurchases();
+  }
+
+  /// Queries store products without exposing the underlying billing service.
+  Future<List<ProductDetails>> getProducts(Set<String> productIds) async {
+    final ProductDetailsResponse response;
+    try {
+      response = await _service.queryProductDetails(productIds);
+    } catch (error) {
+      Debugger.error('Product query failed: $error');
+      throw const PurchaseException('errors.purchase.query');
+    }
+
+    if (response.error != null) {
+      throw const PurchaseException('errors.purchase.query');
+    }
+
+    return response.productDetails;
   }
 
   /// Initiates a purchase for the specified [productId].
@@ -192,30 +210,16 @@ final class PurchaseService implements Disposable {
   /// Purchase results are delivered asynchronously through [onData].
   /// A successful return does not indicate that the transaction completed.
   Future<void> purchase(String productId, {bool consumable = true}) async {
-    final ProductDetailsResponse response;
-    try {
-      response = await service.queryProductDetails({productId});
-    } catch (error) {
-      Debugger.error('Product query failed: $error');
-      throw const PurchaseException('errors.purchase.query');
+    final products = await getProducts({productId});
+    if (products.isEmpty) {
+      throw const PurchaseException('errors.purchase.unavailable');
     }
-
-    if (response.error != null) {
-      throw const PurchaseException('errors.purchase.query');
-    }
-
-    if (response.productDetails.isEmpty) {
-      throw const PurchaseException(
-        'errors.purchase.unavailable',
-      );
-    }
-
-    final param = PurchaseParam(productDetails: response.productDetails.first);
+    final param = PurchaseParam(productDetails: products.first);
 
     try {
       final success = consumable
-          ? await service.buyConsumable(purchaseParam: param)
-          : await service.buyNonConsumable(purchaseParam: param);
+          ? await _service.buyConsumable(purchaseParam: param)
+          : await _service.buyNonConsumable(purchaseParam: param);
 
       if (!success) {
         throw const PurchaseException('errors.purchase.start');
@@ -235,6 +239,8 @@ final class PurchaseService implements Disposable {
   /// Throws a [StateError] if the service is not initialized
   /// or has been disposed.
   Future<void> complete(PurchaseDetails purchase) async {
-    await service.completePurchase(purchase);
+    if (purchase.pendingCompletePurchase) {
+      await _service.completePurchase(purchase);
+    }
   }
 }

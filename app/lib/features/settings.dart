@@ -36,6 +36,9 @@ export 'settings/presentation/providers/settings_provider.dart';
 
 export 'settings/presentation/states/settings_state.dart';
 
+export 'settings/presentation/types/donation_option.dart';
+export 'settings/presentation/types/legal_option.dart';
+
 export 'settings/presentation/widgets/section_card.dart';
 export 'settings/presentation/widgets/setting_option.dart';
 export 'settings/presentation/widgets/setting_section.dart';

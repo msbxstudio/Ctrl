@@ -1,22 +1,82 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart' hide Refreshable;
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:msbx/contracts.dart';
+import 'package:msbx/helpers.dart';
 
+import 'package:ctrl/core/services.dart';
+import 'package:ctrl/core/types.dart';
+import 'package:ctrl/core/utils.dart';
 import 'package:ctrl/features/player.dart';
 import 'package:ctrl/features/settings.dart';
 
 /// Controller for [SettingsPage] view.
-final class SettingsController extends AutoDisposeAsyncNotifier<SettingsState>
+final class SettingsController extends Controller<SettingsState>
     implements Refreshable {
+  static const List<LegalOption> _legalOptions = [
+    (
+      key: 'settings.privacy.privacy_policy',
+      source: 'https://ctrl.msbx.dev/privacy',
+    ),
+    (
+      key: 'settings.privacy.terms_of_service',
+      source: 'https://ctrl.msbx.dev/terms',
+    ),
+  ];
+
+  static const List<DonationOption> _donationOptions = [
+    (
+      key: 'settings.donations.coffee',
+      picture: 'assets/images/coffee.svg',
+      code: 'ctrl_coffee_donation',
+      price: null,
+    ),
+    (
+      key: 'settings.donations.pizza',
+      picture: 'assets/images/pizza.svg',
+      code: 'ctrl_pizza_donation',
+      price: null,
+    ),
+    (
+      key: 'settings.donations.support',
+      picture: 'assets/images/heart.svg',
+      code: 'ctrl_support_donation',
+      price: null,
+    ),
+  ];
+
   @override
   Future<SettingsState> build() async {
     final preferences = ref.watch(preferencesNotifierProvider);
     final player = await ref.read(playerRepositoryProvider).get();
 
+    final prices = <String, String>{};
+
+    try {
+      final products = await PurchaseService.instance.getProducts(
+        _donationOptions.map((option) => option.code).toSet(),
+      );
+      prices.addEntries(
+        products.map((product) => MapEntry(product.id, product.price)),
+      );
+    } catch (_) {
+      // Optional donation prices must not block settings when the store is unavailable.
+    }
+
     return SettingsState(
       player: player,
       language: preferences.language,
       allowSoundEffects: preferences.allowSounds,
+      legalOptions: _legalOptions,
+      donationOptions: [
+        for (final option in _donationOptions)
+          (
+            key: option.key,
+            picture: option.picture,
+            code: option.code,
+            price: prices[option.code],
+          ),
+      ],
     );
   }
 
@@ -27,12 +87,78 @@ final class SettingsController extends AutoDisposeAsyncNotifier<SettingsState>
   }
 
   /// Updates the player's name.
-  Future<void> updatePlayerName({required String name}) async {
-    await ref.read(playerRepositoryProvider).update(name: name);
+  Future<void> updatePlayerName(
+    BuildContext context, {
+    required String name,
+  }) async {
+    try {
+      await ref.read(playerRepositoryProvider).update(name: name);
+      await refresh();
+    } catch (error) {
+      if (!context.mounted) return;
+
+      showSnackbar(
+        context,
+        errorMessage(error, fallbackKey: 'errors.player.save'),
+      );
+    }
+  }
+
+  Future<void> updateLanguage(
+    BuildContext context, {
+    required AppLanguage language,
+  }) async {
+    try {
+      await ref
+          .read(preferencesNotifierProvider.notifier)
+          .setLanguage(language);
+    } catch (e) {
+      if (!context.mounted) return;
+
+      showSnackbar(
+        context,
+        errorMessage(e, fallbackKey: 'errors.settings.save'),
+      );
+    }
   }
 
   /// Enables or disables sound effects.
-  Future<void> updateAllowSoundEffects({required bool allow}) async {
-    await ref.read(preferencesNotifierProvider.notifier).setAllowSounds(allow);
+  Future<void> updateAllowSoundEffects(
+    BuildContext context, {
+    required bool allow,
+  }) async {
+    try {
+      await ref
+          .read(preferencesNotifierProvider.notifier)
+          .setAllowSounds(allow);
+    } catch (e) {
+      if (!context.mounted) return;
+
+      showSnackbar(
+        context,
+        errorMessage(e, fallbackKey: 'errors.settings.save'),
+      );
+    }
+  }
+
+  Future<void> donate(
+    BuildContext context, {
+    required String productCode,
+  }) async {
+    try {
+      await PurchaseService.instance.purchase(productCode);
+    } catch (e) {
+      if (!context.mounted) return;
+
+      showSnackbar(
+        context,
+        errorMessage(e, fallbackKey: 'errors.purchase.start'),
+      );
+    }
+  }
+
+  Future<void> eraseData(BuildContext context) async {
+    await resetApp(context);
+    await refresh();
   }
 }

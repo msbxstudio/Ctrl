@@ -10,7 +10,7 @@ final class HomeState {
   });
 
   final Player player;
-  final Level currentLevel;
+  final Level? currentLevel;
   final int solvedPuzzles;
   final int averageTime;
 }

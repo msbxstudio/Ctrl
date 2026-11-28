@@ -13,4 +13,11 @@ abstract interface class LocalLevelProgressDataSource {
 
   /// Returns the rounded average completion time in milliseconds, or zero.
   Future<int> averageTime();
+
+  /// Records one answer and updates the player's streak in the same transaction.
+  Future<LevelProgressModel> recordAnswer(
+    int id, {
+    required bool correct,
+    required int elapsedTime,
+  });
 }
