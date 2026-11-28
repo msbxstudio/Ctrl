@@ -1,17 +1,18 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart' hide Refreshable;
+
 import 'package:msbx/contracts.dart';
 import 'package:msbx/helpers.dart';
 
 import 'package:ctrl/core/services.dart';
-import 'package:ctrl/core/types.dart';
 import 'package:ctrl/core/utils.dart';
 import 'package:ctrl/features/player.dart';
 import 'package:ctrl/features/settings.dart';
 
 /// Controller for [SettingsPage] view.
-final class SettingsController extends Controller<SettingsState>
+final class SettingsController extends AutoDisposeAsyncNotifier<SettingsState>
     implements Refreshable {
   static const List<LegalOption> _legalOptions = [
     (

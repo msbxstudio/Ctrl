@@ -1,8 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:ctrl/core/services.dart';
-import 'package:ctrl/core/types.dart';
 import 'package:ctrl/features/player.dart';
 
-final playerRepositoryProvider = RepositoryProvider<PlayerRepository>((_) {
+final playerRepositoryProvider = AutoDisposeProvider<PlayerRepository>((_) {
   return PlayerRepositoryImpl(
     LocalPlayerDataSourceImpl(DatabaseService.instance),
   );

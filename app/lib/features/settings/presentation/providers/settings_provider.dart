@@ -1,6 +1,7 @@
-import 'package:ctrl/core/types.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:ctrl/features/settings.dart';
 
-final settingsControllerProvider = ControllerProvider(() {
+final settingsControllerProvider = AutoDisposeAsyncNotifierProvider(() {
   return SettingsController();
 });
