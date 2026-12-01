@@ -1,0 +1,214 @@
+{
+  "common": {
+    "actions": {
+      "back": "Volver",
+      "close": "Cerrar",
+      "confirm": "Confirmar",
+      "cancel": "Cancelar",
+      "next": "Siguiente",
+      "retry": "Intentar de nuevo",
+      "exit": "Salir"
+    }
+  },
+  "home": {
+    "greeting": "¡Hola, {name}!",
+    "status": {
+      "active": "SESIÓN ACTIVA",
+      "inactive": "SIN SESIÓN ACTIVA",
+      "completed": "COMPLETADO"
+    },
+    "journey": {
+      "start": "INICIAR AVENTURA",
+      "continue": "CONTINUAR AVENTURA",
+      "completed": "AVENTURA COMPLETADA"
+    },
+    "progress": {
+      "title": "Progreso",
+      "puzzles_solved": "{count} PUZZLES RESUELTOS"
+    },
+    "buttons": {
+      "play": "Jugar"
+    },
+    "metrics": {
+      "avg_time": "TIEMPO PROM.",
+      "streak": "RACHA",
+      "days": "{count} DÍAS"
+    },
+    "completed": "¡Lo lograste!"
+  },
+  "player": {
+    "change_name": {
+      "title": "Cambia tu nombre",
+      "description": "Ingresa un nuevo nombre para mostrar en la aplicación. Este nombre puede tener hasta {max} caracteres.",
+      "input_hint": "Nuevo nombre"
+    }
+  },
+  "settings": {
+    "title": "Configuración",
+    "sections": {
+      "account": "Cuenta",
+      "preferences": "Preferencias",
+      "privacy": "Privacidad",
+      "donations": "Donaciones",
+      "danger_zone": "Zona de peligro"
+    },
+    "account": {
+      "change_username": "Cambiar nombre"
+    },
+    "preferences": {
+      "language": "Idioma",
+      "sound_effects": "Efectos de sonido"
+    },
+    "privacy": {
+      "privacy_policy": "Política de privacidad",
+      "terms_of_service": "Términos de servicio"
+    },
+    "donations": {
+      "coffee": "Invítame un café",
+      "pizza": "Invítame una pizza",
+      "support": "Apóyame"
+    },
+    "reset": {
+      "confirm": {
+        "title": "¿Borrar todos los datos?",
+        "message": "Esta acción no se puede deshacer."
+      },
+      "success": "Todos los datos se han borrado correctamente.",
+      "action": "Borrar todos los datos",
+      "app": "Restablecer aplicación"
+    },
+    "language_picker": {
+      "title": "Selecciona tu idioma"
+    },
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
+    }
+  },
+  "levels": {
+    "title": "Niveles",
+    "hint_tooltip": "Pista",
+    "no_hint": "Sin pista disponible",
+    "answer_placeholder": "Respuesta",
+    "enter": "ENVIAR",
+    "wrong_answer": "Respuesta incorrecta.",
+    "label": "Nivel {id}",
+    "completed": {
+      "title": "¡Nivel completado!",
+      "description": "¡Felicidades! Has completado el nivel."
+    }
+  },
+  "purchases": {
+    "success": "¡Gracias por tu apoyo!",
+    "canceled": "Compra cancelada."
+  },
+  "validation": {
+    "required": "Este campo es obligatorio.",
+    "min_length": "Usa al menos {min} caracteres.",
+    "max_length": "Usa como máximo {max} caracteres.",
+    "no_spaces": "Tu nombre no puede contener espacios."
+  },
+  "errors": {
+    "load_title": "No se pudo cargar la información",
+    "startup": {
+      "title": "No se pudo iniciar la app",
+      "message": "No se pudieron cargar tus datos guardados. Intenta abrir la app de nuevo. Si el problema continúa, restablecerla podría ayudar, pero eliminará tu progreso en este dispositivo."
+    },
+    "home": "No se pudo cargar tu perfil o tu progreso. Inténtalo de nuevo para seguir jugando.",
+    "settings": {
+      "load": "No se pudo cargar tu configuración. Inténtalo de nuevo para verla.",
+      "save": "No se pudo guardar tu preferencia. Intenta hacer el cambio de nuevo.",
+      "language": "Tu idioma guardado no está disponible. Abre la app de nuevo y elige uno de los idiomas disponibles."
+    },
+    "levels": {
+      "load": "No se pudo cargar la lista de niveles. Inténtalo de nuevo para elegir un nivel.",
+      "level_load": "No se pudo cargar este nivel. Vuelve a la lista de niveles e inténtalo de nuevo.",
+      "missing": "Este nivel ya no está disponible. Vuelve y elige otro nivel.",
+      "current": "No se pudo encontrar tu siguiente nivel. Vuelve al inicio e inténtalo de nuevo.",
+      "count": "No se pudo cargar el resumen de tus niveles. Intenta cargar tu progreso de nuevo.",
+      "check_answer": "No se pudo comprobar tu respuesta o guardar tu progreso. Intenta enviarla de nuevo."
+    },
+    "progress": {
+      "missing": "No se encontró progreso guardado para este nivel. Abre el nivel de nuevo para empezar.",
+      "load": "No se pudo cargar tu progreso. Abre el nivel de nuevo para reintentarlo.",
+      "create": "No se pudo iniciar tu progreso en este nivel. Abre el nivel de nuevo para reintentarlo.",
+      "save": "No se pudo guardar tu progreso. Intenta enviar tu respuesta de nuevo antes de salir del nivel.",
+      "stats": "No se pudo cargar tu tiempo de juego. Intenta cargar tu progreso de nuevo."
+    },
+    "player": {
+      "missing": "No se encontró tu perfil de jugador. Cierra y abre la app para intentarlo de nuevo.",
+      "load": "No se pudo cargar tu perfil de jugador. Cierra y abre la app para intentarlo de nuevo.",
+      "save": "No se pudieron guardar los cambios de tu perfil. Inténtalo de nuevo antes de salir de esta pantalla."
+    },
+    "purchase": {
+      "query": "La tienda no pudo cargar esta donación. Revisa tu conexión e inténtalo de nuevo.",
+      "unavailable": "Esta donación no está disponible en la tienda ahora. Elige otra opción o inténtalo más tarde.",
+      "start": "La tienda no pudo iniciar tu compra. Revisa tu conexión e inténtalo de nuevo.",
+      "failed": "La tienda no pudo completar tu compra. Revisa tu conexión y tu método de pago antes de intentarlo de nuevo.",
+      "complete": "La tienda aún no ha confirmado tu compra. Revisa tu historial de compras antes de intentarlo de nuevo."
+    },
+    "link": "No se pudo abrir este enlace. Comprueba que tengas un navegador instalado e inténtalo de nuevo.",
+    "reset": "No se pudieron borrar todos los datos de la app. Ciérrala y ábrela antes de intentarlo de nuevo."
+  },
+  "content": {
+    "questions": {
+      "29": "Arreglo de 5 elementos. Último índice.",
+      "30": "Cadena 'CTRL'. Longitud.",
+      "31": "Arreglo [10,20,30]. Valor en el índice 1.",
+      "32": "Si un arreglo tiene 10 elementos, ¿cuántos índices válidos tiene?",
+      "33": "Comando para verificar el estado actual del sistema.",
+      "34": "Comando para iniciar sesión en el sistema.",
+      "35": "Comando para salir de una función y opcionalmente retornar un valor.",
+      "60": "Si todos los cuadrados son rectángulos y esta figura es un cuadrado, ¿es un rectángulo?",
+      "61": "Si A implica B y B implica C, ¿A implica C?",
+      "62": "¿NOT(true AND false) es igual a true?",
+      "63": "Acertijo de los interruptores: ¿puedes garantizar todos los mapeos en un solo intento?",
+      "64": "Condición de carrera (race condition) sin bloqueos (locks): ¿el resultado es determinista?",
+      "65": "Dos referencias apuntan al mismo objeto; ¿cuántos objetos existen?",
+      "66": "¿Cuánto es 3^2 + 1?",
+      "67": "Bucle de 4 iteraciones. Incremento de 1 en cada iteración. Resultado.",
+      "69": "Bucle doble de 2x2. Conteo de impresiones.",
+      "70": "Cuenta las vocales en ALGORITHM.",
+      "71": "Encuentra el mínimo en [5,2,9,1,6].",
+      "75": "¿Qué principio SOLID establece que una clase debe tener una única razón para cambiar?",
+      "76": "¿Qué principio permite ocultar el estado interno y requerir que toda interacción sea a través de métodos?",
+      "77": "Invertir la palabra: SOLID.",
+      "78": "¿Qué patrón coincide con secuencias de dígitos?",
+      "79": "¿Qué cláusula filtra resultados agrupados?",
+      "80": "¿Qué cláusula agrupa filas?",
+      "81": "Recorrido que visita todos los nodos nivel por nivel.",
+      "82": "Recorrido que profundiza antes de ir a lo ancho.",
+      "83": "Acrónimo de los principios: S O L I D.",
+      "84": "Acceder a un arreglo por índice.",
+      "85": "Recorrer un arreglo una sola vez.",
+      "86": "Escaneo lineal de un arreglo de tamaño n.",
+      "87": "Búsqueda binaria.",
+      "88": "Dos bucles anidados.",
+      "89": "Ordenamiento por mezcla (Merge sort).",
+      "90": "Complejidad de Merge sort."
+    },
+    "hints": {
+      "three_letters": "3 letras",
+      "array_indices": "Los índices de los arreglos empiezan en 0.",
+      "assignment": "+= y *= modifican el valor actual.",
+      "conditional": "condition ? a : b selecciona uno de dos valores.",
+      "boolean": "T = Verdadero\nF = Falso",
+      "inclusive_range": "El rango de 1 a 3 incluye ambos extremos.",
+      "bitwise_and": "& = AND bit a bit",
+      "bitwise_or": "| = OR bit a bit",
+      "complexity": "1 = O(1)\nn = O(n)\nL = O(log n)\nM = O(n log n)\n2 = O(n²)\nE = O(2ⁿ)\n! = O(n!)",
+      "recursion": "Evalúa primero el caso base y luego resuelve las llamadas pendientes.",
+      "inner_loop": "El bucle interno se ejecuta i veces.",
+      "array_changes": "Los cambios en a[i] afectan a las iteraciones siguientes.",
+      "break": "break detiene el bucle antes de actualizar x.",
+      "continue": "continue omite el resto del cuerpo en esa iteración.",
+      "xor_and": "^ = XOR\n& = AND",
+      "left_shift": "<< 1 = desplazar un bit a la izquierda\n^ = XOR",
+      "fibonacci": "Empieza con f(0) y f(1), luego calcula los siguientes valores.",
+      "smaller_cases": "Calcula los casos menores antes de evaluar f(5).",
+      "immediate_updates": "Las actualizaciones se aplican de inmediato, de izquierda a derecha.",
+      "recursion_values": "Anota los valores desde f(0) hasta f(6).",
+      "complexity_range": "@:content.hints.complexity\nPista: el bucle interno empieza en i, no en 1."
+    }
+  }
+}
