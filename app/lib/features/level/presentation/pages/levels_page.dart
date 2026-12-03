@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:easy_localization/easy_localization.dart';
 
+import 'package:msbx/widgets.dart';
+
 import 'package:ctrl/app/router.dart';
 import 'package:ctrl/core/helpers.dart';
 import 'package:ctrl/features/level.dart';
@@ -67,7 +69,11 @@ final class _LevelsPageState extends ConsumerState<LevelsPage> {
 
             leading: Padding(
               padding: padding.copyWith(right: 0.0),
-              child: const NavigationButton.back(),
+              child: NavigationButton<bool>.back(
+                tooltip: 'common.actions.back'.tr(),
+                rootNavigator: true,
+                result: false,
+              ),
             ),
           ),
 

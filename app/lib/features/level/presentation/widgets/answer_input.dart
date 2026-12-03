@@ -97,13 +97,13 @@ final class AnswerInput extends ConsumerWidget {
                     icon: const Icon(LucideIcons.x),
                   ),
                 ),
-              ).expand(flex: 31),
+              ).expand(31),
 
               FilledButton.tonal(
                 onPressed: onSubmit,
 
                 child: Text('levels.enter'.tr()),
-              ).expand(flex: 20),
+              ).expand(20),
             ],
           ),
           GridView.builder(

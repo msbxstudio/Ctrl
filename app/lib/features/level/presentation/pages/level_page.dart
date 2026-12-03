@@ -8,6 +8,7 @@ import 'package:easy_localization/easy_localization.dart';
 
 import 'package:msbx/extensions.dart';
 import 'package:msbx/helpers.dart';
+import 'package:msbx/widgets.dart';
 
 import 'package:ctrl/app/router.dart';
 import 'package:ctrl/core/helpers.dart';
@@ -117,7 +118,9 @@ final class _LevelPageState extends ConsumerState<LevelPage> {
 
             leading: Padding(
               padding: padding.copyWith(right: 0.0),
-              child: const NavigationButton.back(
+              child: NavigationButton<bool>.back(
+                tooltip: 'common.actions.back'.tr(),
+                rootNavigator: true,
                 result: true,
               ),
             ),
@@ -211,7 +214,7 @@ final class _LevelPageState extends ConsumerState<LevelPage> {
               controller: _answerFieldController,
             ),
           ),
-        ).dismissKeyboard(context);
+        ).dismissKeyboard();
       },
     );
   }

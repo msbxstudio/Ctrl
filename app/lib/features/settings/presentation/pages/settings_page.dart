@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import 'package:msbx/extensions.dart';
+import 'package:msbx/widgets.dart';
 
 import 'package:ctrl/core/helpers.dart';
 import 'package:ctrl/features/player.dart';
@@ -77,7 +78,11 @@ final class _SettingsPageState extends ConsumerState<SettingsPage> {
 
             leading: Padding(
               padding: padding.copyWith(right: 0.0),
-              child: const NavigationButton.back(),
+              child: NavigationButton<bool>.back(
+                tooltip: 'common.actions.back'.tr(),
+                rootNavigator: true,
+                result: false,
+              ),
             ),
           ),
 

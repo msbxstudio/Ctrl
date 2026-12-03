@@ -7,6 +7,7 @@ import 'package:msbx/config.dart';
 import 'package:msbx/extensions.dart';
 import 'package:msbx/helpers.dart';
 import 'package:msbx/validation.dart';
+import 'package:msbx/widgets.dart';
 
 import 'package:ctrl/shared/widgets.dart';
 
@@ -81,8 +82,10 @@ Future<String?> showChangeNameSheet(
 
                 children: [
                   TopAppBar(
-                    trailing: NavigationButton.close(
+                    trailing: NavigationButton<bool>.close(
                       tooltip: 'common.actions.cancel'.tr(),
+                      rootNavigator: true,
+                      result: false,
                     ),
 
                     title: Text(
@@ -141,7 +144,7 @@ Future<String?> showChangeNameSheet(
                 bottom: MediaQuery.viewInsetsOf(c).bottom,
               ),
             ),
-      ).dismissKeyboard(context);
+      ).dismissKeyboard();
     },
   );
 }
