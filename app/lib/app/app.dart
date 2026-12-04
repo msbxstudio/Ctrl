@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+import 'package:msbx/extensions.dart';
 import 'package:msbx/utils.dart';
 
 import 'package:ctrl/app/router.dart';
@@ -64,7 +65,7 @@ final class _MainAppState extends ConsumerState<MainApp> {
       debugShowCheckedModeBanner: false,
       title: 'CTRL',
 
-      theme: Theme.of(context).dark,
+      theme: context.theme.dark,
       themeMode: ThemeMode.dark,
 
       localizationsDelegates: [

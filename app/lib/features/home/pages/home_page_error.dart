@@ -31,8 +31,6 @@ final class HomePageError extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef _) {
-    final theme = Theme.of(context);
-
     return Scaffold(
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -49,14 +47,14 @@ final class HomePageError extends ConsumerWidget {
           Text(
             'errors.load_title'.tr(),
             textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
+            style: context.theme.textTheme.titleMedium,
           ),
 
           Text(
             errorMessage(error, fallbackKey: 'errors.home'),
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
+            style: context.theme.textTheme.bodyMedium?.copyWith(
+              color: context.theme.colorScheme.onSurface.withValues(alpha: 0.8),
             ),
           ),
 

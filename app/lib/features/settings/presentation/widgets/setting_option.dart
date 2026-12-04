@@ -2,14 +2,14 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_flutter/lucide_flutter.dart';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:lucide_flutter/lucide_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 import 'package:msbx/exceptions.dart';
 import 'package:msbx/extensions.dart';
 import 'package:msbx/helpers.dart';
-
-import 'package:url_launcher/url_launcher.dart';
 
 enum _SettingActionType { tile, link, toggle }
 
@@ -72,8 +72,6 @@ final class SettingOption extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef _) {
-    final theme = Theme.of(context);
-
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48.0),
       child: Material(
@@ -114,12 +112,12 @@ final class SettingOption extends ConsumerWidget {
                       _SettingActionType.tile => Icon(
                         LucideIcons.chevronRight,
                         size: 20.0,
-                        color: theme.colorScheme.outline,
+                        color: context.theme.colorScheme.outline,
                       ),
                       _SettingActionType.link => Icon(
                         LucideIcons.arrowUpRight,
                         size: 20.0,
-                        color: theme.colorScheme.outline,
+                        color: context.theme.colorScheme.outline,
                       ),
                       _SettingActionType.toggle => SizedBox(
                         height: 20.0,
@@ -127,7 +125,7 @@ final class SettingOption extends ConsumerWidget {
                           onChanged: onChanged,
                           value: value,
 
-                          activeTrackColor: theme.colorScheme.primary,
+                          activeTrackColor: context.theme.colorScheme.primary,
 
                           materialTapTargetSize:
                               MaterialTapTargetSize.shrinkWrap,

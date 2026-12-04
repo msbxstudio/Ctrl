@@ -45,12 +45,10 @@ final class AnswerInput extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef _) {
-    final theme = Theme.of(context);
-
     return Theme(
-      data: theme.copyWith(
+      data: context.theme.copyWith(
         filledButtonTheme: FilledButtonThemeData(
-          style: theme.filledButtonTheme.style?.copyWith(
+          style: context.theme.filledButtonTheme.style?.copyWith(
             shape: WidgetStateProperty.all(
               const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8.0)),
@@ -81,7 +79,7 @@ final class AnswerInput extends ConsumerWidget {
                   suffixIcon: IconButton(
                     onPressed: onClear,
 
-                    style: theme.iconButtonTheme.style?.copyWith(
+                    style: context.theme.iconButtonTheme.style?.copyWith(
                       splashFactory: NoSplash.splashFactory,
                       overlayColor: WidgetStateProperty.all(
                         Colors.transparent,
@@ -89,8 +87,8 @@ final class AnswerInput extends ConsumerWidget {
 
                       foregroundColor: WidgetStateProperty.resolveWith(
                         (states) => states.contains(WidgetState.pressed)
-                            ? theme.colorScheme.primary
-                            : theme.colorScheme.onSurfaceVariant,
+                            ? context.theme.colorScheme.primary
+                            : context.theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
 

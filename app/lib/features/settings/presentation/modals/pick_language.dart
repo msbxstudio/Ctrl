@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import 'package:msbx/config.dart';
+import 'package:msbx/extensions.dart';
 import 'package:msbx/helpers.dart';
 
+import 'package:ctrl/core/extensions.dart';
 import 'package:ctrl/features/settings.dart';
 import 'package:ctrl/shared/widgets.dart';
 
@@ -13,8 +15,6 @@ Future<AppLanguage?> showPickLanguageSheet(
   BuildContext context, {
   required AppLanguage initialValue,
 }) {
-  final theme = Theme.of(context);
-
   return showModalSheet(
     context,
 
@@ -23,7 +23,7 @@ Future<AppLanguage?> showPickLanguageSheet(
     ),
 
     border: BoxBorder.all(
-      color: theme.colorScheme.outline.withValues(alpha: 0.15),
+      color: context.theme.colorScheme.outline.withValues(alpha: 0.15),
       width: 1.0,
     ),
 
@@ -51,7 +51,7 @@ Future<AppLanguage?> showPickLanguageSheet(
             TopAppBar(
               title: Text(
                 'settings.language_picker.title'.tr(),
-                style: theme.textTheme.titleMedium?.copyWith(
+                style: context.theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -101,7 +101,7 @@ Future<AppLanguage?> showPickLanguageSheet(
 
             FilledButton(
               onPressed: () {
-                Navigator.of(context, rootNavigator: true).pop(currentValue);
+                context.close<AppLanguage>(currentValue);
               },
 
               child: Text('common.actions.confirm'.tr()),

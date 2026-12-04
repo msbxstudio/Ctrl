@@ -137,7 +137,7 @@ final class _SettingsPageState extends ConsumerState<SettingsPage> {
 
                           await controller.updateLanguage(
                             context,
-                            language: language,
+                            language: lang,
                           );
                         },
 

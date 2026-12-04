@@ -38,8 +38,6 @@ Future<String?> showChangeNameSheet(
 
   final controller = TextEditingController(text: initialValue);
 
-  final theme = Theme.of(context);
-
   return showModalSheet(
     context,
     draggable: false,
@@ -49,7 +47,7 @@ Future<String?> showChangeNameSheet(
     ),
 
     border: BoxBorder.all(
-      color: theme.colorScheme.outline.withValues(alpha: 0.15),
+      color: context.theme.colorScheme.outline.withValues(alpha: 0.15),
       width: 1.0,
     ),
 
@@ -90,7 +88,7 @@ Future<String?> showChangeNameSheet(
 
                     title: Text(
                       'player.change_name.title'.tr(),
-                      style: theme.textTheme.titleMedium?.copyWith(
+                      style: context.theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -102,8 +100,8 @@ Future<String?> showChangeNameSheet(
                     'player.change_name.description'.tr(
                       namedArgs: {'max': '15'},
                     ),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.outline,
+                    style: context.theme.textTheme.bodyLarge?.copyWith(
+                      color: context.theme.colorScheme.outline,
                     ),
                   ),
 

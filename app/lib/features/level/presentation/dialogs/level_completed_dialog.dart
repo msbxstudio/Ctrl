@@ -19,8 +19,6 @@ Future<void> showLevelCompletedDialog(
   bool allowSounds = true,
   bool rootNavigator = true,
 }) {
-  final theme = Theme.of(context);
-
   if (allowSounds) {
     _playSuccessSound().ignore();
   }
@@ -43,7 +41,7 @@ Future<void> showLevelCompletedDialog(
             children: [
               Container(
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.onPrimary,
+                  color: context.theme.colorScheme.onPrimary,
                   shape: BoxShape.circle,
                 ),
                 width: 64.0,
@@ -52,7 +50,7 @@ Future<void> showLevelCompletedDialog(
                 child: Icon(
                   TablerIcons.check,
                   size: 48.0,
-                  color: theme.colorScheme.surface,
+                  color: context.theme.colorScheme.surface,
                 ),
               ),
 
@@ -61,7 +59,7 @@ Future<void> showLevelCompletedDialog(
               Text(
                 'levels.completed.title'.tr(),
                 textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall,
+                style: context.theme.textTheme.headlineSmall,
               ),
 
               const SizedBox(height: 4.0),
@@ -69,7 +67,7 @@ Future<void> showLevelCompletedDialog(
               Text(
                 'levels.completed.description'.tr(),
                 textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge,
+                style: context.theme.textTheme.bodyLarge,
               ),
             ],
           ).expand(),

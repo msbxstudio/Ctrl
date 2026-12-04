@@ -202,13 +202,13 @@ final class _HomePageState extends ConsumerState<HomePage> {
     double radius = 12.0,
     double insets = 12.0,
   }) {
-    final theme = Theme.of(context);
-
     return Container(
       decoration: BoxDecoration(
-        color: theme.colorScheme.outlineVariant.withValues(alpha: 0.1),
+        color: context.theme.colorScheme.outlineVariant.withValues(alpha: 0.1),
         border: Border.all(
-          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+          color: context.theme.colorScheme.outlineVariant.withValues(
+            alpha: 0.5,
+          ),
         ),
         borderRadius: BorderRadius.circular(radius),
       ),
@@ -222,8 +222,6 @@ final class _HomePageState extends ConsumerState<HomePage> {
     required Level? currentLevel,
     required int solvedPuzzles,
   }) {
-    final theme = Theme.of(context);
-
     return card(
       insets: 20.0,
 
@@ -239,7 +237,7 @@ final class _HomePageState extends ConsumerState<HomePage> {
               Icon(
                 TablerIcons.circle_filled,
                 size: 12.0,
-                color: Theme.of(context).colorScheme.primary,
+                color: context.theme.colorScheme.primary,
               ),
               Text(
                 (currentLevel == null
@@ -248,8 +246,8 @@ final class _HomePageState extends ConsumerState<HomePage> {
                         ? 'home.status.inactive'
                         : 'home.status.active')
                     .tr(),
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.outline,
+                style: context.theme.textTheme.labelMedium?.copyWith(
+                  color: context.theme.colorScheme.outline,
                 ),
               ),
             ],
@@ -263,9 +261,9 @@ final class _HomePageState extends ConsumerState<HomePage> {
                     : 'home.journey.continue')
                 .tr(),
             textAlign: TextAlign.start,
-            style: theme.textTheme.labelLarge?.copyWith(
+            style: context.theme.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.bold,
-              color: theme.colorScheme.outline,
+              color: context.theme.colorScheme.outline,
             ),
           ),
           Text(
@@ -275,7 +273,7 @@ final class _HomePageState extends ConsumerState<HomePage> {
                     namedArgs: {'id': '${currentLevel.sortOrder}'},
                   ),
             textAlign: TextAlign.start,
-            style: theme.textTheme.displaySmall?.copyWith(
+            style: context.theme.textTheme.displaySmall?.copyWith(
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -304,8 +302,6 @@ final class _HomePageState extends ConsumerState<HomePage> {
     required String value,
     bool highlight = false,
   }) {
-    final theme = Theme.of(context);
-
     return card(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -316,22 +312,22 @@ final class _HomePageState extends ConsumerState<HomePage> {
         children: [
           Icon(
             icon,
-            color: theme.colorScheme.outline,
+            color: context.theme.colorScheme.outline,
           ).padded(const EdgeInsets.only(bottom: 4.0)),
           Text(
             label,
-            style: theme.textTheme.labelMedium?.copyWith(
+            style: context.theme.textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.w900,
-              color: theme.colorScheme.outline,
+              color: context.theme.colorScheme.outline,
             ),
           ),
           Text(
             value,
-            style: theme.textTheme.titleLarge?.copyWith(
+            style: context.theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w900,
               color: highlight
-                  ? theme.colorScheme.primary
-                  : theme.colorScheme.onSurface,
+                  ? context.theme.colorScheme.primary
+                  : context.theme.colorScheme.onSurface,
             ),
           ),
         ],

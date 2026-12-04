@@ -33,8 +33,9 @@ Future<bool?> showConfirmationModal(
         Text(
           title,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyLarge
-              ?.copyWith(fontWeight: FontWeight.bold),
+          style: context.theme.textTheme.bodyLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
         ).padded(const EdgeInsets.symmetric(horizontal: 20.0)),
 
         const SizedBox(height: 12.0),
@@ -42,8 +43,9 @@ Future<bool?> showConfirmationModal(
         if (description != null) ...[
           Text(
             description,
-            style: Theme.of(context).textTheme.bodyLarge
-                ?.copyWith(color: Theme.of(context).colorScheme.outline),
+            style: context.theme.textTheme.bodyLarge?.copyWith(
+              color: context.theme.colorScheme.outline,
+            ),
           ).padded(const EdgeInsets.symmetric(horizontal: 20.0)),
 
           const SizedBox(height: 12.0),
@@ -61,8 +63,9 @@ Future<bool?> showConfirmationModal(
 
               style:
                   primaryButtonStyle ??
-                  Theme.of(context).filledButtonTheme.style
-                      ?.copyWith(elevation: WidgetStateProperty.all(0.0)),
+                  context.theme.filledButtonTheme.style?.copyWith(
+                    elevation: WidgetStateProperty.all(0.0),
+                  ),
 
               child: Text(primaryButtonText ?? 'common.actions.confirm'.tr()),
             ).expand(),
@@ -73,8 +76,9 @@ Future<bool?> showConfirmationModal(
 
               style:
                   secondaryButtonStyle ??
-                  Theme.of(context).elevatedButtonTheme.style
-                      ?.copyWith(elevation: WidgetStateProperty.all(0.0)),
+                  context.theme.elevatedButtonTheme.style?.copyWith(
+                    elevation: WidgetStateProperty.all(0.0),
+                  ),
 
               child: Text(secondaryButtonText ?? 'common.actions.cancel'.tr()),
             ).expand(),
