@@ -456,9 +456,11 @@ packages:
   msbx:
     dependency: "direct main"
     description:
-      path: "../../MSBX"
-      relative: true
-    source: path
+      path: "."
+      ref: main
+      resolved-ref: "001d6ea9fade47c52abcc2c7471bfde77368c1cf"
+      url: "https://github.com/msbxstudio/MSBX-Flutter.git"
+    source: git
     version: "0.1.0"
   native_toolchain_c:
     dependency: transitive
