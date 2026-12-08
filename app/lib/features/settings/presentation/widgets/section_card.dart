@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:msbx/extensions.dart';
+
 final class SectionCard extends ConsumerWidget {
   const new({super.key, required this.child});
 
@@ -10,14 +12,12 @@ final class SectionCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef _) {
-    final theme = Theme.of(context);
-
     return Container(
       decoration: BoxDecoration(
-        color: theme.cardColor,
+        color: context.theme.cardColor,
         borderRadius: const BorderRadius.all(Radius.circular(12.0)),
         border: Border.all(
-          color: theme.colorScheme.outline.withValues(alpha: 0.4),
+          color: context.theme.colorScheme.outline.withValues(alpha: 0.4),
         ),
 
         boxShadow: [

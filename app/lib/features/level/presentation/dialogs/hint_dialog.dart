@@ -4,8 +4,10 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:easy_localization/easy_localization.dart';
+
 import 'package:msbx/extensions.dart';
 
+import 'package:ctrl/core/extensions.dart';
 import 'package:ctrl/shared/dialogs.dart';
 import 'package:ctrl/shared/widgets.dart';
 
@@ -39,8 +41,7 @@ Future<void> showHintDialog(
           hint,
 
           textAlign: TextAlign.start,
-          style: Theme.of(context).textTheme.headlineSmall
-              ?.copyWith(height: 1.5),
+          style: context.theme.textTheme.headlineSmall?.copyWith(height: 1.5),
         ).centered().expand(),
 
         ...[
@@ -48,10 +49,10 @@ Future<void> showHintDialog(
 
           TextButton(
             onPressed: () {
-              Navigator.of(context).pop();
+              context.close<void>(null);
             },
 
-            style: Theme.of(context).textButtonTheme.style?.copyWith(
+            style: context.theme.textButtonTheme.style?.copyWith(
               padding: WidgetStateProperty.all(
                 const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
               ),

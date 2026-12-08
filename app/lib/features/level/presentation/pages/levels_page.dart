@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:easy_localization/easy_localization.dart';
 
+import 'package:msbx/extensions.dart';
+import 'package:msbx/widgets.dart';
+
 import 'package:ctrl/app/router.dart';
 import 'package:ctrl/core/helpers.dart';
 import 'package:ctrl/features/level.dart';
@@ -49,8 +52,6 @@ final class _LevelsPageState extends ConsumerState<LevelsPage> {
       },
 
       data: (state) {
-        final theme = Theme.of(context);
-
         final LevelsState(:levels, :currentLevel) = state;
 
         return Scaffold(
@@ -67,7 +68,11 @@ final class _LevelsPageState extends ConsumerState<LevelsPage> {
 
             leading: Padding(
               padding: padding.copyWith(right: 0.0),
-              child: const NavigationButton.back(),
+              child: NavigationButton<bool>.back(
+                tooltip: 'common.actions.back'.tr(),
+                rootNavigator: true,
+                result: false,
+              ),
             ),
           ),
 
@@ -101,15 +106,16 @@ final class _LevelsPageState extends ConsumerState<LevelsPage> {
                         }
                       : null,
 
-                  style: theme.iconButtonTheme.style?.copyWith(
+                  style: context.theme.iconButtonTheme.style?.copyWith(
                     padding: WidgetStateProperty.all(EdgeInsets.zero),
                     side: WidgetStateProperty.all(
                       BorderSide(
                         color: enabled
-                            ? theme.colorScheme.outlineVariant.withValues(
-                                alpha: 0.9,
-                              )
-                            : theme.colorScheme.outline.withValues(
+                            ? context.theme.colorScheme.outlineVariant
+                                  .withValues(
+                                    alpha: 0.9,
+                                  )
+                            : context.theme.colorScheme.outline.withValues(
                                 alpha: 0.1,
                               ),
                         width: 1.0,
@@ -120,10 +126,10 @@ final class _LevelsPageState extends ConsumerState<LevelsPage> {
                   child: Text(
                     '${index + 1}',
 
-                    style: theme.textTheme.bodyMedium?.copyWith(
+                    style: context.theme.textTheme.bodyMedium?.copyWith(
                       color: enabled
-                          ? theme.colorScheme.onSurface
-                          : theme.colorScheme.outline.withValues(
+                          ? context.theme.colorScheme.onSurface
+                          : context.theme.colorScheme.outline.withValues(
                               alpha: 0.4,
                             ),
                     ),

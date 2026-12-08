@@ -7,6 +7,7 @@ import 'package:msbx/config.dart';
 import 'package:msbx/extensions.dart';
 import 'package:msbx/helpers.dart';
 import 'package:msbx/validation.dart';
+import 'package:msbx/widgets.dart';
 
 import 'package:ctrl/shared/widgets.dart';
 
@@ -37,8 +38,6 @@ Future<String?> showChangeNameSheet(
 
   final controller = TextEditingController(text: initialValue);
 
-  final theme = Theme.of(context);
-
   return showModalSheet(
     context,
     draggable: false,
@@ -48,7 +47,7 @@ Future<String?> showChangeNameSheet(
     ),
 
     border: BoxBorder.all(
-      color: theme.colorScheme.outline.withValues(alpha: 0.15),
+      color: context.theme.colorScheme.outline.withValues(alpha: 0.15),
       width: 1.0,
     ),
 
@@ -81,13 +80,15 @@ Future<String?> showChangeNameSheet(
 
                 children: [
                   TopAppBar(
-                    trailing: NavigationButton.close(
+                    trailing: NavigationButton<bool>.close(
                       tooltip: 'common.actions.cancel'.tr(),
+                      rootNavigator: true,
+                      result: false,
                     ),
 
                     title: Text(
                       'player.change_name.title'.tr(),
-                      style: theme.textTheme.titleMedium?.copyWith(
+                      style: context.theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -99,8 +100,8 @@ Future<String?> showChangeNameSheet(
                     'player.change_name.description'.tr(
                       namedArgs: {'max': '15'},
                     ),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.outline,
+                    style: context.theme.textTheme.bodyLarge?.copyWith(
+                      color: context.theme.colorScheme.outline,
                     ),
                   ),
 
@@ -141,7 +142,7 @@ Future<String?> showChangeNameSheet(
                 bottom: MediaQuery.viewInsetsOf(c).bottom,
               ),
             ),
-      ).dismissKeyboard(context);
+      ).dismissKeyboard();
     },
   );
 }

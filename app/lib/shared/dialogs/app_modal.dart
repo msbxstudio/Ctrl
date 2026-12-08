@@ -12,8 +12,6 @@ Future<T?> showAppModal<T>(
   bool rootNavigator = true,
   bool scrollControlled = true,
 }) {
-  final theme = Theme.of(context);
-
   return showModalBottomSheet<T>(
     context: context,
 
@@ -33,7 +31,7 @@ Future<T?> showAppModal<T>(
         clipBehavior: Clip.antiAlias,
         elevation: 1.0,
 
-        color: theme.colorScheme.surfaceContainerHighest,
+        color: context.theme.colorScheme.surfaceContainerHighest,
         child: SafeArea(
           minimum: EdgeInsets.only(top: dismissible ? 0.0 : 16.0, bottom: 16.0),
 
@@ -48,7 +46,9 @@ Future<T?> showAppModal<T>(
                       height: 6.0,
 
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.surface.withValues(alpha: 0.5),
+                        color: context.theme.colorScheme.surface.withValues(
+                          alpha: 0.5,
+                        ),
                         borderRadius: const BorderRadius.all(
                           Radius.circular(16.0),
                         ),

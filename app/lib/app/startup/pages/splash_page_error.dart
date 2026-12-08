@@ -24,8 +24,6 @@ final class SplashPageError extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef _) {
-    final theme = Theme.of(context);
-
     final size = scaledSize(context, scale: 0.325);
 
     return Scaffold(
@@ -49,15 +47,17 @@ final class SplashPageError extends ConsumerWidget {
             Text(
               'errors.startup.title'.tr(),
               textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium,
+              style: context.theme.textTheme.titleMedium,
             ),
 
             Text(
               'errors.startup.message'.tr(),
               textAlign: TextAlign.center,
 
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
+              style: context.theme.textTheme.bodyMedium?.copyWith(
+                color: context.theme.colorScheme.onSurface.withValues(
+                  alpha: 0.8,
+                ),
               ),
             ).padded(const EdgeInsets.only(bottom: 16.0)),
 
@@ -80,9 +80,11 @@ final class SplashPageError extends ConsumerWidget {
                 );
               },
 
-              style: theme.elevatedButtonTheme.style?.copyWith(
+              style: context.theme.elevatedButtonTheme.style?.copyWith(
                 backgroundColor: WidgetStateProperty.all(
-                  theme.colorScheme.outlineVariant.withValues(alpha: 0.75),
+                  context.theme.colorScheme.outlineVariant.withValues(
+                    alpha: 0.75,
+                  ),
                 ),
               ),
 

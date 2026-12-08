@@ -8,10 +8,10 @@ import 'package:easy_localization/easy_localization.dart';
 
 import 'package:msbx/extensions.dart';
 import 'package:msbx/helpers.dart';
+import 'package:msbx/widgets.dart';
 
 import 'package:ctrl/app/router.dart';
 import 'package:ctrl/app/startup.dart';
-import 'package:ctrl/shared/widgets.dart';
 
 import 'splash_page_error.dart';
 

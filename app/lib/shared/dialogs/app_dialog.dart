@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:msbx/extensions.dart';
 
 Future<T?> showAppDialog<T>(
@@ -25,8 +26,7 @@ Future<T?> showAppDialog<T>(
               insetAnimationCurve: Curves.decelerate,
               insetAnimationDuration: const Duration(seconds: 2),
               backgroundColor:
-                  color ??
-                  Theme.of(context).colorScheme.surfaceContainerHighest,
+                  color ?? context.theme.colorScheme.surfaceContainerHighest,
 
               child: child.padded(padding ?? const EdgeInsets.all(16.0)),
             )
@@ -38,7 +38,7 @@ Future<T?> showAppDialog<T>(
                 decoration: BoxDecoration(
                   color:
                       color ??
-                      Theme.of(context).colorScheme.surfaceContainerHighest,
+                      context.theme.colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(24.0),
                 ),
 

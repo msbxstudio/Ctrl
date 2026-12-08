@@ -3,13 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import 'package:easy_localization/easy_localization.dart';
-
-import 'package:ctrl/core/utils.dart';
-
 import 'package:lucide_flutter/lucide_flutter.dart';
 
 import 'package:msbx/extensions.dart';
+
+import 'package:ctrl/core/utils.dart';
 
 /// Represents the error state of the settings page.
 ///
@@ -35,8 +35,6 @@ final class SettingsPageError extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef _) {
-    final theme = Theme.of(context);
-
     return Scaffold(
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -53,14 +51,14 @@ final class SettingsPageError extends ConsumerWidget {
           Text(
             'errors.load_title'.tr(),
             textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
+            style: context.theme.textTheme.titleMedium,
           ),
 
           Text(
             errorMessage(error, fallbackKey: 'errors.settings.load'),
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
+            style: context.theme.textTheme.bodyMedium?.copyWith(
+              color: context.theme.colorScheme.onSurface.withValues(alpha: 0.8),
             ),
           ),
 

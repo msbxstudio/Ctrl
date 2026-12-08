@@ -56,13 +56,19 @@ final class LevelController
   Future<bool> checkAnswer(String answer) async {
     if (_submitting) return false;
     _submitting = true;
+
     final keepAlive = ref.keepAlive();
     final mutation = ref.read(checkAnswerMutationProvider.notifier);
-    mutation.state = const AsyncLoading();
+
+    mutation.state = const AsyncValue.loading();
+
     try {
-      final result = await AsyncValue.guard(() async {
+      AsyncValue<bool> result;
+
+      try {
         final current = state.requireValue;
         final match = current.level.answer == answer;
+
         if (!current.progress.completed) {
           final updated = await ref
               .read(levelProgressRepositoryProvider)
@@ -73,15 +79,24 @@ final class LevelController
                     .difference(current.startTime)
                     .inMilliseconds,
               );
+
           state = AsyncData(current.copyWith(progress: updated));
+
           if (match) {
             ref.invalidate(homeControllerProvider);
             ref.invalidate(levelsControllerProvider);
           }
         }
-        return match;
-      });
-      if (mutation.mounted) mutation.state = result;
+
+        result = AsyncData(match);
+      } catch (error, stackTrace) {
+        result = AsyncError(error, stackTrace);
+      }
+
+      if (mutation.mounted) {
+        mutation.state = result;
+      }
+
       return result.valueOrNull ?? false;
     } finally {
       _submitting = false;

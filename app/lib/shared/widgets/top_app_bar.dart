@@ -1,6 +1,8 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:msbx/extensions.dart';
+
 /// A customizable top app bar with content-driven height.
 final class TopAppBar extends StatelessWidget implements PreferredSizeWidget {
   const new({
@@ -111,7 +113,7 @@ final class TopAppBar extends StatelessWidget implements PreferredSizeWidget {
                             : Alignment.centerLeft,
                         child: DefaultTextStyle(
                           style:
-                              Theme.of(context).textTheme.titleMedium ??
+                              context.theme.textTheme.titleMedium ??
                               const TextStyle(
                                 fontFamily: 'JetBrains Mono',
                                 fontSize: 18.0,
