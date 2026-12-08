@@ -42,8 +42,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  # Private shared toolkit: contracts, exceptions, validation, UI helpers, and widgets.
-  # Pub fetches it from Git; authorized repository access is required.
+  # Proprietary toolkit: contracts, exceptions, validation, UI helpers, and widgets.
+  # Pub fetches it from Git. Unmodified use/integration needs no individual approval;
+  # copies/distributions must retain applicable notices and include its license terms.
   msbx:
     git:
       url: https://github.com/msbxstudio/MSBX-Flutter.git

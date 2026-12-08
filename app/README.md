@@ -33,7 +33,7 @@ Necesitas Flutter **3.50.1 o superior**, con Dart compatible con **`^3.14.0`**, 
 
 ### 1. Preparar el acceso a MSBX
 
-La app depende de **MSBX**, el paquete privado de utilidades y componentes del propietario. [`pubspec.yaml`](pubspec.yaml) lo obtiene desde Git:
+La app depende de **MSBX**, el paquete de utilidades y componentes del propietario, distribuido bajo términos de uso propietarios. [`pubspec.yaml`](pubspec.yaml) lo obtiene desde Git:
 
 ```yaml
 msbx:
@@ -42,9 +42,17 @@ msbx:
     ref: main
 ```
 
-Necesitas Git instalado y acceso autorizado al repositorio mediante la autenticación Git de tu entorno. `flutter pub get` descarga el paquete y lo guarda en la caché de Pub; no necesitas clonar MSBX en una carpeta junto a CTRL. El archivo `pubspec.lock` conserva el commit concreto utilizado, aunque la rama `main` avance.
+Necesitas Git instalado y acceso al repositorio. La autenticación Git solo es necesaria si el acceso técnico al repositorio o la configuración de tu entorno la exige; la licencia permite descargar, instalar e integrar MSBX sin modificaciones, sin autorización individual. `flutter pub get` descarga el paquete y lo guarda en la caché de Pub; no necesitas clonar MSBX en una carpeta junto a CTRL. El archivo `pubspec.lock` conserva el commit concreto utilizado, aunque la rama `main` avance.
 
 MSBX aporta contratos, excepciones, validación y componentes reutilizables. Su `README.md` y `AGENTS.md`, correspondientes a la revisión utilizada, complementan la documentación de CTRL.
+
+### Licencia de MSBX
+
+La licencia proporcionada por el propietario permite usar MSBX sin modificaciones con fines personales, académicos, profesionales o comerciales, integrarlo en aplicaciones y redistribuirlo, completo o en partes sin modificar, como código fuente o compilado. También permite utilizarlo con herramientas automatizadas e IA y mantener forks o copias sin modificar, sin autorización individual.
+
+Las copias y distribuciones deben conservar los avisos aplicables de autoría, licencia y procedencia e incluir una copia de sus términos. Las modificaciones del código, documentación o recursos originales y la distribución de versiones modificadas requieren autorización previa, expresa y escrita, salvo los permisos reconocidos por los términos de GitHub o la legislación aplicable. La licencia de MSBX no concede derechos sobre el código independiente de la app ni lo obliga a adoptar sus términos.
+
+Que MSBX sea accesible en un repositorio público no lo convierte en software de código abierto ni de dominio público. Este resumen corresponde al `LICENSE` facilitado el 8 de diciembre de 2026; consulta los términos completos y comprueba la licencia de la revisión que distribuyas. La [guía técnica](AGENTS.md#licencia-de-msbx-y-alcance-de-los-permisos) detalla cómo trabajar con esta dependencia.
 
 ### 2. Preparar los recursos locales
 
@@ -95,7 +103,7 @@ Los tests cubren persistencia y migraciones, progreso, regresiones de controlado
 
 | Problema | Qué revisar |
 | --- | --- |
-| Pub no puede descargar `msbx` | Git instalado, conexión, URL del manifiesto y acceso/autenticación al repositorio. |
+| Pub no puede descargar `msbx` | Git instalado, conexión, URL del manifiesto y acceso al repositorio; autenticación si corresponde. |
 | Falla la carga de fuente o sonido | Los dos recursos locales indicados arriba. |
 | El SDK no reconoce la sintaxis Dart | Las versiones de Flutter y Dart exigidas por el manifiesto. |
 | No aparece un dispositivo | `flutter devices` y la instalación de las herramientas de su plataforma. |
