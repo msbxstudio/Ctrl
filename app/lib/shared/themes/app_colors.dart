@@ -1,10 +1,13 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
-final class AppColorScheme {
+final class AppColors {
+  static const _seedColor = Color(0xFFFF7914);
+
   // 🌙 DARK
   static final ColorScheme dark = ColorScheme.fromSeed(
     brightness: Brightness.dark,
-    seedColor: const Color(0xFFFF7914),
+    seedColor: _seedColor,
 
     // Primary
     primary: const Color(0xFFFF7914),

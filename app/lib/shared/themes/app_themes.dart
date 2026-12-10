@@ -1,19 +1,20 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:flutter/services.dart';
 
-import 'app_color_extension.dart';
-import 'app_color_scheme.dart';
+import 'app_colors.dart';
 
-extension AppThemeData on ThemeData {
+final class AppThemes {
   // 🌙 DARK THEME
-  ThemeData get dark {
-    final scheme = AppColorScheme.dark;
+  static ThemeData get dark {
+    final scheme = AppColors.dark;
 
     return _base(scheme, Brightness.dark);
   }
 
   // 🔁 BASE THEME
-  ThemeData _base(ColorScheme scheme, Brightness brightness) {
+  static ThemeData _base(ColorScheme scheme, Brightness brightness) {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
@@ -166,8 +167,6 @@ extension AppThemeData on ThemeData {
         margin: EdgeInsets.zero,
         elevation: 0.0,
       ),
-
-      extensions: const [AppColorExtension.dark],
     );
   }
 }
