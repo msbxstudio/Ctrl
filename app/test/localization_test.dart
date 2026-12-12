@@ -33,22 +33,44 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   final en = flatten(readCatalog('en'));
-  final es = flatten(readCatalog('es'));
+  final catalogs = {
+    for (final language in AppLanguage.values)
+      language: flatten(readCatalog(language.name)),
+  };
   final placeholders = RegExp(r'\{([^{}]*)\}');
 
-  test('catalogs have matching keys, placeholders and translation links', () {
-    expect(es.keys.toSet(), en.keys.toSet());
-
-    for (final key in en.keys) {
-      expect(en[key]!.trim(), isNotEmpty, reason: 'en: $key');
-      expect(es[key]!.trim(), isNotEmpty, reason: 'es: $key');
-      final enArgs = placeholders.allMatches(en[key]!).map((m) => m[1]).toSet();
-      final esArgs = placeholders.allMatches(es[key]!).map((m) => m[1]).toSet();
-      expect(esArgs, enArgs, reason: key);
-      expect(enArgs, isNot(contains('')), reason: 'Use named arguments: $key');
+  setUpAll(() async {
+    for (final language in AppLanguage.values) {
+      await const RootBundleAssetLoader().load(
+        'assets/l10n',
+        Locale(language.name),
+      );
     }
+  });
 
-    for (final catalog in [en, es]) {
+  test('catalogs have matching keys, placeholders and translation links', () {
+    for (final entry in catalogs.entries) {
+      final catalog = entry.value;
+      expect(catalog.keys.toSet(), en.keys.toSet(), reason: entry.key.name);
+
+      for (final key in en.keys) {
+        expect(catalog[key]!.trim(), isNotEmpty, reason: '${entry.key}: $key');
+        final enArgs = placeholders
+            .allMatches(en[key]!)
+            .map((m) => m[1])
+            .toSet();
+        final args = placeholders
+            .allMatches(catalog[key]!)
+            .map((m) => m[1])
+            .toSet();
+        expect(args, enArgs, reason: '${entry.key}: $key');
+        expect(
+          enArgs,
+          isNot(contains('')),
+          reason: 'Use named arguments: $key',
+        );
+      }
+
       for (final text in catalog.values) {
         for (final link in RegExp(r'@:([\w.]+)').allMatches(text)) {
           expect(catalog, contains(link[1]), reason: text);
@@ -57,7 +79,7 @@ void main() {
     }
   });
 
-  test('all literal UI and exception keys exist in both languages', () {
+  test('all literal UI and exception keys exist in every language', () {
     final keyPattern = RegExp(
       r"'(common|home|player|settings|levels|purchases|validation|errors|content)\.([a-z0-9_]+(?:\.[a-z0-9_]+)*)'",
     );
@@ -67,13 +89,15 @@ void main() {
       if (!file.path.endsWith('.dart')) continue;
       for (final match in keyPattern.allMatches(file.readAsStringSync())) {
         final key = '${match[1]}.${match[2]}';
-        expect(en, contains(key), reason: '${file.path}: $key');
-        expect(es, contains(key), reason: '${file.path}: $key');
+        for (final catalog in catalogs.values) {
+          expect(catalog, contains(key), reason: '${file.path}: $key');
+        }
       }
     }
     for (final language in AppLanguage.values) {
-      expect(en, contains(language.labelKey));
-      expect(es, contains(language.labelKey));
+      for (final catalog in catalogs.values) {
+        expect(catalog, contains(language.labelKey));
+      }
     }
   });
 
@@ -88,16 +112,13 @@ void main() {
           final content = level[field] as Map<String, dynamic>?;
           if (content == null) continue;
           if (content['type'] == 'key') {
-            expect(
-              en,
-              contains(content['value']),
-              reason: 'Level ${level['id']}',
-            );
-            expect(
-              es,
-              contains(content['value']),
-              reason: 'Level ${level['id']}',
-            );
+            for (final catalog in catalogs.values) {
+              expect(
+                catalog,
+                contains(content['value']),
+                reason: 'Level ${level['id']}',
+              );
+            }
           } else if (content['type'] == 'raw') {
             expect(
               content['value'],
@@ -121,7 +142,9 @@ void main() {
 
       await tester.pumpWidget(
         EasyLocalization(
-          supportedLocales: const [Locale('en'), Locale('es')],
+          supportedLocales: [
+            for (final language in AppLanguage.values) Locale(language.name),
+          ],
           startLocale: const Locale('en'),
           fallbackLocale: const Locale('en'),
           saveLocale: false,
@@ -142,12 +165,26 @@ void main() {
           ),
         ),
       );
+      // Complete asset I/O outside the test's simulated clock.
+      await tester.runAsync(
+        () => const RootBundleAssetLoader().load(
+          'assets/l10n',
+          const Locale('en'),
+        ),
+      );
       await tester.pumpAndSettle();
 
-      for (final language in ['en', 'es']) {
-        await localizedContext.setLocale(Locale(language));
+      for (final language in AppLanguage.values) {
+        await tester.runAsync(
+          () => localizedContext.setLocale(Locale(language.name)),
+        );
         await tester.pumpAndSettle();
-        final catalog = language == 'en' ? en : es;
+        final catalog = catalogs[language]!;
+        expect(localizedContext.locale, Locale(language.name));
+        expect(
+          'settings.language_picker.title'.tr(),
+          catalog['settings.language_picker.title'],
+        );
         expect(
           errorMessage(
             const UnknownException('errors.progress.save'),

@@ -1,0 +1,217 @@
+{
+  "common": {
+    "actions": {
+      "back": "Retour",
+      "close": "Fermer",
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "next": "Suivant",
+      "retry": "Réessayer",
+      "exit": "Quitter"
+    }
+  },
+  "home": {
+    "greeting": "Bonjour, {name} !",
+    "status": {
+      "active": "SESSION ACTIVE",
+      "inactive": "AUCUNE SESSION ACTIVE",
+      "completed": "TERMINÉ"
+    },
+    "journey": {
+      "start": "COMMENCER LE PARCOURS",
+      "continue": "CONTINUER LE PARCOURS",
+      "completed": "PARCOURS TERMINÉ"
+    },
+    "progress": {
+      "title": "Progression",
+      "puzzles_solved": "{count} ÉNIGMES RÉSOLUES"
+    },
+    "buttons": {
+      "play": "Jouer"
+    },
+    "metrics": {
+      "avg_time": "TEMPS MOYEN",
+      "streak": "SÉRIE",
+      "days": "{count} JOURS"
+    },
+    "completed": "Bien joué !"
+  },
+  "player": {
+    "change_name": {
+      "title": "Changer de nom",
+      "description": "Saisis un nouveau nom à afficher dans l'application. Ce nom peut contenir jusqu'à {max} caractères.",
+      "input_hint": "Nouveau nom"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "sections": {
+      "account": "Compte",
+      "preferences": "Préférences",
+      "privacy": "Confidentialité",
+      "donations": "Dons",
+      "danger_zone": "Zone de danger"
+    },
+    "account": {
+      "change_username": "Changer de nom"
+    },
+    "preferences": {
+      "language": "Langue",
+      "sound_effects": "Effets sonores"
+    },
+    "privacy": {
+      "privacy_policy": "Politique de confidentialité",
+      "terms_of_service": "Conditions d'utilisation"
+    },
+    "donations": {
+      "coffee": "Offre-moi un café",
+      "pizza": "Offre-moi une pizza",
+      "support": "Soutiens-moi"
+    },
+    "reset": {
+      "confirm": {
+        "title": "Effacer toutes les données ?",
+        "message": "Cette action est irréversible."
+      },
+      "success": "Toutes les données ont été effacées.",
+      "action": "Effacer toutes les données",
+      "app": "Réinitialiser l'application"
+    },
+    "language_picker": {
+      "title": "Choisis ta langue"
+    },
+    "languages": {
+      "en": "Anglais",
+      "es": "Espagnol",
+      "fr": "Français",
+      "de": "Allemand",
+      "ja": "Japonais"
+    }
+  },
+  "levels": {
+    "title": "Niveaux",
+    "hint_tooltip": "Indice",
+    "no_hint": "Aucun indice disponible",
+    "answer_placeholder": "Réponse",
+    "enter": "VALIDER",
+    "wrong_answer": "Mauvaise réponse.",
+    "label": "Niveau {id}",
+    "completed": {
+      "title": "Niveau terminé !",
+      "description": "Félicitations ! Tu as terminé le niveau."
+    }
+  },
+  "purchases": {
+    "success": "Merci pour ton soutien !",
+    "canceled": "Achat annulé."
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "min_length": "Utilise au moins {min} caractères.",
+    "max_length": "Utilise au maximum {max} caractères.",
+    "no_spaces": "Ton nom ne peut pas contenir d'espaces."
+  },
+  "errors": {
+    "load_title": "Impossible de charger les informations",
+    "startup": {
+      "title": "L'application n'a pas pu démarrer",
+      "message": "Tes données enregistrées n'ont pas pu être chargées. Essaie de rouvrir l'application. Si le problème persiste, la réinitialiser pourrait aider, mais cela supprimera ta progression sur cet appareil."
+    },
+    "home": "Ton profil ou ta progression n'a pas pu être chargé. Réessaie pour continuer à jouer.",
+    "settings": {
+      "load": "Tes paramètres n'ont pas pu être chargés. Réessaie pour les consulter.",
+      "save": "Ta préférence n'a pas pu être enregistrée. Essaie à nouveau de la modifier.",
+      "language": "Ta langue enregistrée n'est pas disponible. Rouvre l'application et choisis une langue prise en charge."
+    },
+    "levels": {
+      "load": "La liste des niveaux n'a pas pu être chargée. Réessaie pour choisir un niveau.",
+      "level_load": "Ce niveau n'a pas pu être chargé. Reviens à la liste des niveaux et réessaie.",
+      "missing": "Ce niveau n'est plus disponible. Reviens en arrière et choisis-en un autre.",
+      "current": "Ton prochain niveau est introuvable. Reviens à l'accueil et réessaie.",
+      "count": "Le récapitulatif de tes niveaux n'a pas pu être chargé. Essaie de recharger ta progression.",
+      "check_answer": "Ta réponse n'a pas pu être vérifiée ou ta progression enregistrée. Essaie de l'envoyer à nouveau."
+    },
+    "progress": {
+      "missing": "Aucune progression enregistrée pour ce niveau. Rouvre le niveau pour commencer.",
+      "load": "Ta progression n'a pas pu être chargée. Rouvre le niveau pour réessayer.",
+      "create": "Ta progression pour ce niveau n'a pas pu être initialisée. Rouvre le niveau pour réessayer.",
+      "save": "Ta progression n'a pas pu être enregistrée. Essaie d'envoyer à nouveau ta réponse avant de quitter le niveau.",
+      "stats": "Ton temps de jeu n'a pas pu être chargé. Essaie de recharger ta progression."
+    },
+    "player": {
+      "missing": "Ton profil de joueur est introuvable. Ferme et rouvre l'application pour réessayer.",
+      "load": "Ton profil de joueur n'a pas pu être chargé. Ferme et rouvre l'application pour réessayer.",
+      "save": "Les modifications de ton profil n'ont pas pu être enregistrées. Réessaie avant de quitter cet écran."
+    },
+    "purchase": {
+      "query": "La boutique n'a pas pu charger ce don. Vérifie ta connexion et réessaie.",
+      "unavailable": "Ce don n'est pas disponible dans la boutique pour le moment. Choisis une autre option ou réessaie plus tard.",
+      "start": "La boutique n'a pas pu lancer ton achat. Vérifie ta connexion et réessaie.",
+      "failed": "La boutique n'a pas pu finaliser ton achat. Vérifie ta connexion et ton moyen de paiement avant de réessayer.",
+      "complete": "La boutique n'a pas encore confirmé ton achat. Consulte ton historique d'achats avant de réessayer."
+    },
+    "link": "Ce lien n'a pas pu être ouvert. Vérifie qu'un navigateur est installé et réessaie.",
+    "reset": "Les données de l'application n'ont pas pu être entièrement effacées. Ferme et rouvre l'application avant de réessayer."
+  },
+  "content": {
+    "questions": {
+      "29": "Tableau de 5 éléments. Dernier indice.",
+      "30": "Chaîne 'CTRL'. Longueur.",
+      "31": "Tableau [10,20,30]. Valeur à l'indice 1.",
+      "32": "Si un tableau contient 10 éléments, combien d'indices valides possède-t-il ?",
+      "33": "Commande pour vérifier l'état actuel du système.",
+      "34": "Commande pour se connecter au système.",
+      "35": "Commande pour quitter une fonction et éventuellement renvoyer une valeur.",
+      "60": "Si tous les carrés sont des rectangles et que cette forme est un carré, est-ce un rectangle ?",
+      "61": "Si A implique B et B implique C, A implique-t-il C ?",
+      "62": "NOT(true AND false) est-il égal à true ?",
+      "63": "Énigme des interrupteurs : peux-tu garantir toutes les correspondances en un seul essai ?",
+      "64": "Condition de concurrence sans verrous : le résultat est-il déterministe ?",
+      "65": "Deux références pointent vers le même objet ; combien d'objets existent ?",
+      "66": "Combien vaut 3^2 + 1 ?",
+      "67": "Boucle de 4 itérations. Incrément de 1 à chaque itération. Résultat.",
+      "69": "Double boucle 2x2. Nombre d'affichages.",
+      "70": "Compte les voyelles dans ALGORITHM.",
+      "71": "Trouve le minimum dans [5,2,9,1,6].",
+      "75": "Quel principe SOLID indique qu'une classe ne doit avoir qu'une seule raison de changer ?",
+      "76": "Quel principe permet de masquer l'état interne et d'imposer que toute interaction passe par des méthodes ?",
+      "77": "Inverse le mot : SOLID.",
+      "78": "Quel motif correspond à des séquences de chiffres ?",
+      "79": "Quelle clause filtre les résultats regroupés ?",
+      "80": "Quelle clause regroupe les lignes ?",
+      "81": "Parcours qui visite tous les nœuds niveau par niveau.",
+      "82": "Parcours qui explore en profondeur avant d'explorer en largeur.",
+      "83": "Acronyme des principes : S O L I D.",
+      "84": "Accéder à un tableau par indice.",
+      "85": "Parcourir un tableau une seule fois.",
+      "86": "Parcours linéaire d'un tableau de taille n.",
+      "87": "Recherche dichotomique.",
+      "88": "Deux boucles imbriquées.",
+      "89": "Tri fusion (Merge sort).",
+      "90": "Complexité du tri fusion."
+    },
+    "hints": {
+      "three_letters": "3 lettres",
+      "array_indices": "Les indices des tableaux commencent à 0.",
+      "assignment": "+= et *= modifient la valeur actuelle.",
+      "conditional": "condition ? a : b sélectionne l'une des deux valeurs.",
+      "boolean": "T = Vrai\nF = Faux",
+      "inclusive_range": "L'intervalle de 1 à 3 inclut les deux bornes.",
+      "bitwise_and": "& = AND bit à bit",
+      "bitwise_or": "| = OR bit à bit",
+      "complexity": "1 = O(1)\nn = O(n)\nL = O(log n)\nM = O(n log n)\n2 = O(n²)\nE = O(2ⁿ)\n! = O(n!)",
+      "recursion": "Évalue d'abord le cas de base, puis résous les appels en attente.",
+      "inner_loop": "La boucle interne s'exécute i fois.",
+      "array_changes": "Les modifications de a[i] affectent les itérations suivantes.",
+      "break": "break arrête la boucle avant la mise à jour de x.",
+      "continue": "continue saute le reste du corps de la boucle pour cette itération.",
+      "xor_and": "^ = XOR\n& = AND",
+      "left_shift": "<< 1 = décalage d'un bit vers la gauche\n^ = XOR",
+      "fibonacci": "Commence par f(0) et f(1), puis calcule les valeurs suivantes.",
+      "smaller_cases": "Calcule les cas plus petits avant d'évaluer f(5).",
+      "immediate_updates": "Les mises à jour s'appliquent immédiatement, de gauche à droite.",
+      "recursion_values": "Note les valeurs de f(0) à f(6).",
+      "complexity_range": "@:content.hints.complexity\nConseil : la boucle interne commence à i, pas à 1."
+    }
+  }
+}

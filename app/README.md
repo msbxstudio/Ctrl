@@ -10,7 +10,7 @@ La aplicación Flutter está en este directorio, `app/`. Este README explica qu�
 - Construir respuestas con un teclado de diez opciones y consultar las pistas disponibles.
 - Continuar desde el primer nivel pendiente y volver a jugar los niveles desbloqueados.
 - Ver cuántos retos has completado, tu tiempo medio y tu racha de días con niveles resueltos.
-- Cambiar tu nombre, elegir entre español e inglés y activar o desactivar el sonido de victoria.
+- Cambiar tu nombre, elegir entre español, inglés, francés, alemán y japonés y activar o desactivar el sonido de victoria.
 - Apoyar el proyecto mediante donaciones dentro de la app, cuando la tienda esté disponible.
 - Restablecer los datos desde Ajustes, previa confirmación.
 

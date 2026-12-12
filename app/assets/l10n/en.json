@@ -82,7 +82,10 @@
     },
     "languages": {
       "en": "English",
-      "es": "Spanish"
+      "es": "Spanish",
+      "fr": "French",
+      "de": "German",
+      "ja": "Japanese"
     }
   },
   "levels": {

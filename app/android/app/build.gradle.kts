@@ -28,6 +28,11 @@ android {
         jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
+    androidResources {
+        // Keep dependency translations aligned with the supported app languages.
+        localeFilters += listOf("en", "es", "fr", "de", "ja")
+    }
+
     signingConfigs {
         create("release") {
             if (keystoreFile.exists()) {

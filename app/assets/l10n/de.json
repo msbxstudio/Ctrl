@@ -1,0 +1,217 @@
+{
+  "common": {
+    "actions": {
+      "back": "Zurück",
+      "close": "Schließen",
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen",
+      "next": "Weiter",
+      "retry": "Erneut versuchen",
+      "exit": "Beenden"
+    }
+  },
+  "home": {
+    "greeting": "Hallo, {name}!",
+    "status": {
+      "active": "SITZUNG AKTIV",
+      "inactive": "KEINE AKTIVE SITZUNG",
+      "completed": "ABGESCHLOSSEN"
+    },
+    "journey": {
+      "start": "REISE STARTEN",
+      "continue": "REISE FORTSETZEN",
+      "completed": "REISE ABGESCHLOSSEN"
+    },
+    "progress": {
+      "title": "Fortschritt",
+      "puzzles_solved": "{count} RÄTSEL GELÖST"
+    },
+    "buttons": {
+      "play": "Spielen"
+    },
+    "metrics": {
+      "avg_time": "Ø ZEIT",
+      "streak": "SERIE",
+      "days": "{count} TAGE"
+    },
+    "completed": "Gut gemacht!"
+  },
+  "player": {
+    "change_name": {
+      "title": "Namen ändern",
+      "description": "Gib einen neuen Namen ein, der in der App angezeigt wird. Der Name darf bis zu {max} Zeichen lang sein.",
+      "input_hint": "Neuer Name"
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "sections": {
+      "account": "Konto",
+      "preferences": "Präferenzen",
+      "privacy": "Datenschutz",
+      "donations": "Spenden",
+      "danger_zone": "Gefahrenbereich"
+    },
+    "account": {
+      "change_username": "Namen ändern"
+    },
+    "preferences": {
+      "language": "Sprache",
+      "sound_effects": "Soundeffekte"
+    },
+    "privacy": {
+      "privacy_policy": "Datenschutzerklärung",
+      "terms_of_service": "Nutzungsbedingungen"
+    },
+    "donations": {
+      "coffee": "Spendier mir einen Kaffee",
+      "pizza": "Spendier mir eine Pizza",
+      "support": "Unterstütze mich"
+    },
+    "reset": {
+      "confirm": {
+        "title": "Alle Daten löschen?",
+        "message": "Diese Aktion kann nicht rückgängig gemacht werden."
+      },
+      "success": "Alle Daten wurden erfolgreich gelöscht.",
+      "action": "Alle Daten löschen",
+      "app": "App zurücksetzen"
+    },
+    "language_picker": {
+      "title": "Wähle deine Sprache"
+    },
+    "languages": {
+      "en": "Englisch",
+      "es": "Spanisch",
+      "fr": "Französisch",
+      "de": "Deutsch",
+      "ja": "Japanisch"
+    }
+  },
+  "levels": {
+    "title": "Level",
+    "hint_tooltip": "Hinweis",
+    "no_hint": "Kein Hinweis verfügbar",
+    "answer_placeholder": "Antwort",
+    "enter": "SENDEN",
+    "wrong_answer": "Falsche Antwort.",
+    "label": "Level {id}",
+    "completed": {
+      "title": "Level abgeschlossen!",
+      "description": "Glückwunsch! Du hast das Level abgeschlossen."
+    }
+  },
+  "purchases": {
+    "success": "Danke für deine Unterstützung!",
+    "canceled": "Kauf abgebrochen."
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich.",
+    "min_length": "Verwende mindestens {min} Zeichen.",
+    "max_length": "Verwende höchstens {max} Zeichen.",
+    "no_spaces": "Dein Name darf keine Leerzeichen enthalten."
+  },
+  "errors": {
+    "load_title": "Informationen konnten nicht geladen werden",
+    "startup": {
+      "title": "Die App konnte nicht gestartet werden",
+      "message": "Deine gespeicherten Daten konnten nicht geladen werden. Öffne die App erneut. Falls das Problem weiterhin besteht, kann ein Zurücksetzen helfen. Dabei wird jedoch dein Fortschritt auf diesem Gerät gelöscht."
+    },
+    "home": "Dein Profil oder Fortschritt konnte nicht geladen werden. Versuche es erneut, um weiterzuspielen.",
+    "settings": {
+      "load": "Deine Einstellungen konnten nicht geladen werden. Versuche es erneut, um sie anzuzeigen.",
+      "save": "Deine Präferenz konnte nicht gespeichert werden. Versuche erneut, die Änderung vorzunehmen.",
+      "language": "Deine gespeicherte Sprache ist nicht verfügbar. Öffne die App erneut und wähle eine unterstützte Sprache."
+    },
+    "levels": {
+      "load": "Die Levelliste konnte nicht geladen werden. Versuche es erneut, um ein Level auszuwählen.",
+      "level_load": "Dieses Level konnte nicht geladen werden. Kehre zur Levelliste zurück und versuche es erneut.",
+      "missing": "Dieses Level ist nicht mehr verfügbar. Gehe zurück und wähle ein anderes Level.",
+      "current": "Dein nächstes Level konnte nicht gefunden werden. Kehre zur Startseite zurück und versuche es erneut.",
+      "count": "Deine Levelübersicht konnte nicht geladen werden. Versuche erneut, deinen Fortschritt zu laden.",
+      "check_answer": "Deine Antwort konnte nicht geprüft oder dein Fortschritt nicht gespeichert werden. Versuche erneut, die Antwort zu senden."
+    },
+    "progress": {
+      "missing": "Für dieses Level wurde kein gespeicherter Fortschritt gefunden. Öffne das Level erneut, um zu beginnen.",
+      "load": "Dein Fortschritt konnte nicht geladen werden. Öffne das Level erneut, um es noch einmal zu versuchen.",
+      "create": "Dein Fortschritt für dieses Level konnte nicht angelegt werden. Öffne das Level erneut, um es noch einmal zu versuchen.",
+      "save": "Dein Fortschritt konnte nicht gespeichert werden. Sende deine Antwort erneut, bevor du das Level verlässt.",
+      "stats": "Deine Spielzeit konnte nicht geladen werden. Versuche erneut, deinen Fortschritt zu laden."
+    },
+    "player": {
+      "missing": "Dein Spielerprofil konnte nicht gefunden werden. Schließe die App und öffne sie erneut.",
+      "load": "Dein Spielerprofil konnte nicht geladen werden. Schließe die App und öffne sie erneut.",
+      "save": "Deine Profiländerungen konnten nicht gespeichert werden. Versuche es erneut, bevor du diesen Bildschirm verlässt."
+    },
+    "purchase": {
+      "query": "Der Store konnte diese Spende nicht laden. Prüfe deine Verbindung und versuche es erneut.",
+      "unavailable": "Diese Spende ist derzeit im Store nicht verfügbar. Wähle eine andere Option oder versuche es später erneut.",
+      "start": "Der Store konnte deinen Kauf nicht starten. Prüfe deine Verbindung und versuche es erneut.",
+      "failed": "Der Store konnte deinen Kauf nicht abschließen. Prüfe deine Verbindung und Zahlungsmethode, bevor du es erneut versuchst.",
+      "complete": "Der Store hat deinen Kauf noch nicht bestätigt. Prüfe deinen Kaufverlauf, bevor du es erneut versuchst."
+    },
+    "link": "Dieser Link konnte nicht geöffnet werden. Prüfe, ob ein Browser installiert ist, und versuche es erneut.",
+    "reset": "Die App-Daten konnten nicht vollständig gelöscht werden. Schließe die App und öffne sie erneut, bevor du es noch einmal versuchst."
+  },
+  "content": {
+    "questions": {
+      "29": "Array mit 5 Elementen. Letzter Index.",
+      "30": "Zeichenkette 'CTRL'. Länge.",
+      "31": "Array [10,20,30]. Wert an Index 1.",
+      "32": "Wie viele gültige Indizes hat ein Array mit 10 Elementen?",
+      "33": "Befehl, um den aktuellen Systemstatus zu prüfen.",
+      "34": "Befehl, um sich am System anzumelden.",
+      "35": "Befehl, um eine Funktion zu verlassen und optional einen Wert zurückzugeben.",
+      "60": "Wenn alle Quadrate Rechtecke sind und diese Form ein Quadrat ist, ist sie dann ein Rechteck?",
+      "61": "Wenn aus A B folgt und aus B C folgt, folgt dann aus A C?",
+      "62": "Ist NOT(true AND false) gleich true?",
+      "63": "Schalterrätsel: Kannst du alle Zuordnungen mit einem einzigen Versuch sicher bestimmen?",
+      "64": "Race Condition ohne Sperren: Ist das Ergebnis deterministisch?",
+      "65": "Zwei Referenzen zeigen auf dasselbe Objekt. Wie viele Objekte gibt es?",
+      "66": "Was ist 3^2 + 1?",
+      "67": "Schleife mit 4 Durchläufen. In jedem Durchlauf um 1 erhöhen. Ergebnis.",
+      "69": "Doppelte Schleife 2x2. Anzahl der Ausgaben.",
+      "70": "Zähle die Vokale in ALGORITHM.",
+      "71": "Finde das Minimum in [5,2,9,1,6].",
+      "75": "Welches SOLID-Prinzip besagt, dass eine Klasse nur einen Grund zur Änderung haben sollte?",
+      "76": "Welches Prinzip verbirgt den internen Zustand und verlangt, dass jede Interaktion über Methoden erfolgt?",
+      "77": "Kehre das Wort um: SOLID.",
+      "78": "Welches Muster passt auf Ziffernfolgen?",
+      "79": "Welche Klausel filtert gruppierte Ergebnisse?",
+      "80": "Welche Klausel gruppiert Zeilen?",
+      "81": "Durchlauf, der alle Knoten Ebene für Ebene besucht.",
+      "82": "Durchlauf, der zuerst in die Tiefe und dann in die Breite geht.",
+      "83": "Akronym der Prinzipien: S O L I D.",
+      "84": "Zugriff auf ein Array über einen Index.",
+      "85": "Ein Array einmal durchlaufen.",
+      "86": "Lineares Durchlaufen eines Arrays der Größe n.",
+      "87": "Binäre Suche.",
+      "88": "Zwei verschachtelte Schleifen.",
+      "89": "Sortieren durch Mischen (Merge sort).",
+      "90": "Komplexität von Merge sort."
+    },
+    "hints": {
+      "three_letters": "3 Buchstaben",
+      "array_indices": "Array-Indizes beginnen bei 0.",
+      "assignment": "+= und *= ändern den aktuellen Wert.",
+      "conditional": "condition ? a : b wählt einen von zwei Werten aus.",
+      "boolean": "T = Wahr\nF = Falsch",
+      "inclusive_range": "Der Bereich von 1 bis 3 schließt beide Grenzen ein.",
+      "bitwise_and": "& = bitweises AND",
+      "bitwise_or": "| = bitweises OR",
+      "complexity": "1 = O(1)\nn = O(n)\nL = O(log n)\nM = O(n log n)\n2 = O(n²)\nE = O(2ⁿ)\n! = O(n!)",
+      "recursion": "Werte zuerst den Basisfall aus und löse dann die ausstehenden Aufrufe auf.",
+      "inner_loop": "Die innere Schleife wird i-mal ausgeführt.",
+      "array_changes": "Änderungen an a[i] wirken sich auf spätere Durchläufe aus.",
+      "break": "break beendet die Schleife vor der Aktualisierung von x.",
+      "continue": "continue überspringt den restlichen Schleifenrumpf für diesen Durchlauf.",
+      "xor_and": "^ = XOR\n& = AND",
+      "left_shift": "<< 1 = um ein Bit nach links verschieben\n^ = XOR",
+      "fibonacci": "Beginne mit f(0) und f(1) und berechne dann die folgenden Werte.",
+      "smaller_cases": "Berechne kleinere Fälle, bevor du f(5) auswertest.",
+      "immediate_updates": "Aktualisierungen werden sofort von links nach rechts angewendet.",
+      "recursion_values": "Notiere die Werte von f(0) bis f(6).",
+      "complexity_range": "@:content.hints.complexity\nTipp: Die innere Schleife beginnt bei i, nicht bei 1."
+    }
+  }
+}

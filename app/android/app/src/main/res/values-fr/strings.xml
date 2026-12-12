@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Native language marker; the translated UI is bundled in Flutter JSON assets. -->
+    <string name="app_name">CTRL</string>
+</resources>
